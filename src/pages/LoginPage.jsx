@@ -16,44 +16,31 @@ import { useAuth } from '../hooks/useAuth';
 import { ENV } from '../lib/env';
 import { validateEmail, validatePassword } from '../utils/validators';
 
-const DEMO_ACCOUNTS = [
-  {
-    label: 'Dinas Kesehatan Kabupaten',
-    email: 'ratna.sari@dinkes.bandungkab.go.id',
-  },
-  {
-    label: 'Kepala Puskesmas',
-    email: 'hendra.wijaya@puskesmas-bojongsoang.go.id',
-  },
-  {
-    label: 'Bidan/Koordinator',
-    email: 'ratna.dewi@puskesmas-bojongsoang.go.id',
-  },
-  {
-    label: 'Administrator Sistem',
-    email: 'budi.santoso@diskominfo.bandungkab.go.id',
-  },
-  {
-    label: 'Kader Posyandu (Uji Arahkan ke Mobile)',
-    email: 'rina.kusuma@posyandu-melati04.id',
-  },
-];
-
 export function LoginPage() {
-  const { login, isSessionExpired } = useAuth();
+  const { login, loginWithGoogle, isSessionExpired } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState(
-    ENV.IS_DEMO_MODE || ENV.IS_SUPABASE_MODE ? 'ratna.sari@dinkes.bandungkab.go.id' : ''
-  );
-  const [password, setPassword] = useState(
-    ENV.IS_DEMO_MODE || ENV.IS_SUPABASE_MODE ? 'Stunting2026!' : ''
-  );
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({ email: null, password: null });
   const [submitError, setSubmitError] = useState(null);
   const [errorCode, setErrorCode] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
+
+  const handleGoogleLogin = async () => {
+    setSubmitError(null);
+    setErrorCode(null);
+    setGoogleSubmitting(true);
+    try {
+      await loginWithGoogle();
+    } catch (err) {
+      setSubmitError(err?.message || 'Gagal memulai autentikasi Google.');
+      setErrorCode(err?.code || 'OAUTH_ERROR');
+      setGoogleSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -111,10 +98,7 @@ export function LoginPage() {
 
         {/* Kartu Login */}
         <div className="bg-surface border border-border rounded-lg p-6 md:p-7 card-elevation">
-          <h2 className="text-base font-bold text-text-primary">Masuk ke Dasbor WebGIS</h2>
-          <p className="text-xs text-text-secondary mt-1 mb-5">
-            Autentikasi terproteksi menggunakan sesi Laravel Sanctum (cookie HTTP-Only).
-          </p>
+          <h2 className="text-base font-bold text-text-primary mb-4">Masuk ke Dasbor WebGIS</h2>
 
           {submitError && (
             <div
@@ -160,7 +144,7 @@ export function LoginPage() {
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="nama@dinkes.bandungkab.go.id"
+                  placeholder="nama@email.com"
                   className={`w-full h-10 pl-9 pr-3 rounded-lg border text-sm text-text-primary bg-background focus:bg-surface focus:outline-none ${
                     fieldErrors.email
                       ? 'border-danger focus:border-danger'
@@ -211,7 +195,7 @@ export function LoginPage() {
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || googleSubmitting}
               className="w-full h-10 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-hover disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -219,39 +203,49 @@ export function LoginPage() {
             </button>
           </form>
 
-          {/* Pemilih Akun Pratinjau */}
-          {(ENV.IS_DEMO_MODE || ENV.IS_SUPABASE_MODE) && (
-            <div className="mt-5 pt-4 border-t border-border">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted mb-2">
-                {ENV.IS_SUPABASE_MODE
-                  ? 'Akun Uji Supabase Auth (Sandi: Stunting2026!)'
-                  : 'Akun Pratinjau Mode Simulasi (Sandi: Stunting2026!)'}
-              </p>
-              <div className="grid grid-cols-1 gap-1.5">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.email}
-                    type="button"
-                    onClick={() => {
-                      setEmail(acc.email);
-                      setPassword('Stunting2026!');
-                      setSubmitError(null);
-                      setFieldErrors({ email: null, password: null });
-                    }}
-                    className="text-left px-2.5 py-1.5 rounded-md border border-border bg-background hover:bg-primary-subtle hover:border-primary/30 text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer"
-                  >
-                    <span className="font-semibold text-text-primary">{acc.label}</span>
-                    <span className="text-[11px] text-text-muted truncate">{acc.email}</span>
-                  </button>
-                ))}
+          {ENV.IS_SUPABASE_MODE && (
+            <div className="mt-4">
+              <div className="relative flex items-center justify-center my-4">
+                <span className="border-t border-border w-full" />
+                <span className="px-2.5 text-[11px] font-medium text-text-muted bg-surface shrink-0">
+                  atau
+                </span>
+                <span className="border-t border-border w-full" />
               </div>
+
+              <button
+                type="button"
+                onClick={handleGoogleLogin}
+                disabled={submitting || googleSubmitting}
+                className="w-full h-10 rounded-lg border border-border bg-surface text-text-primary text-sm font-semibold hover:bg-background disabled:opacity-60 transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                {googleSubmitting ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="#4285F4"
+                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                    />
+                  </svg>
+                )}
+                <span>{googleSubmitting ? 'Mengalihkan ke Google...' : 'Masuk dengan Google'}</span>
+              </button>
             </div>
           )}
         </div>
-
-        <p className="text-[11px] text-text-muted text-center mt-4">
-          Dinas Kesehatan Kabupaten Bandung • Akses terbatas untuk petugas kesehatan terotorisasi.
-        </p>
       </div>
     </div>
   );

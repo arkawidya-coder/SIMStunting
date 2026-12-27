@@ -1,6 +1,7 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import { getPermissionsForRole } from '../constants/roles';
 import { ENV } from '../lib/env';
+import { supabase } from '../lib/supabaseClient';
 import { registerUnauthorizedHandler } from '../services/apiClient';
 import { authService } from '../services/authService';
 import { konflikService } from '../services/konflikService';
@@ -61,8 +62,34 @@ export function AuthProvider({ children }) {
       }
     }
     bootstrapSession();
+
+    let authSubscription = null;
+    if (ENV.IS_SUPABASE_MODE && supabase) {
+      const { data } = supabase.auth.onAuthStateChange(async (event) => {
+        if (!active) return;
+        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+          try {
+            const res = await authService.getCurrentUser();
+            if (!active) return;
+            if (res?.user) {
+              setUser(res.user);
+              setStatus('authenticated');
+              refreshPendingConflicts(res.user.role);
+            }
+          } catch {
+            // Abaikan error sementara saat sesi sedang disinkronkan
+          }
+        } else if (event === 'SIGNED_OUT') {
+          setUser(null);
+          setStatus('unauthenticated');
+        }
+      });
+      authSubscription = data?.subscription || null;
+    }
+
     return () => {
       active = false;
+      authSubscription?.unsubscribe();
     };
   }, [refreshPendingConflicts]);
 
@@ -78,6 +105,10 @@ export function AuthProvider({ children }) {
     },
     [refreshPendingConflicts]
   );
+
+  const loginWithGoogle = useCallback(async () => {
+    await authService.loginWithGoogle();
+  }, []);
 
   const logout = useCallback(async () => {
     try {
@@ -125,6 +156,7 @@ export function AuthProvider({ children }) {
       globalRadiusMeters,
       setGlobalRadiusMeters,
       login,
+      loginWithGoogle,
       logout,
       switchPreviewRole,
       triggerSessionExpired: handleSessionExpired,
@@ -137,6 +169,7 @@ export function AuthProvider({ children }) {
       refreshPendingConflicts,
       globalRadiusMeters,
       login,
+      loginWithGoogle,
       logout,
       switchPreviewRole,
       handleSessionExpired,

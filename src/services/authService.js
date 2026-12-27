@@ -15,6 +15,11 @@ export const authService = {
     });
   },
 
+  async loginWithGoogle() {
+    if (ENV.IS_SUPABASE_MODE) return supabaseAdapter.loginWithGoogle();
+    throw new Error('Login Google hanya tersedia pada mode Supabase.');
+  },
+
   async logout() {
     if (ENV.IS_SUPABASE_MODE) return supabaseAdapter.logout();
     if (ENV.IS_DEMO_MODE) return mockApiAdapter.logout();

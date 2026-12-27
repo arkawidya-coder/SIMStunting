@@ -241,6 +241,22 @@ export const supabaseAdapter = {
     return { user };
   },
 
+  async loginWithGoogle() {
+    const client = assertClient();
+    const { error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/dasbor`,
+        queryParams: {
+          prompt: 'select_account',
+        },
+      },
+    });
+    if (error) {
+      throw new ApiError(error.message || 'Gagal memulai login dengan akun Google.', 400, 'OAUTH_ERROR');
+    }
+  },
+
   async logout() {
     const client = assertClient();
     await client.auth.signOut();
