@@ -23,7 +23,7 @@ Secara prinsip, spesifikasi ini diselaraskan dengan SRS, PRD Implementasi, Desig
 | Referensi | Lokasi Target | Status Ketersediaan di Repositori | Catatan Sinkronisasi |
 | :--- | :--- | :--- | :--- |
 | SRS Pemantauan Stunting | `docs/02_srs_pemantauan_stunting.md` | **Belum tersedia secara fisik** | Kode FR dan kontrak entitas menggunakan baseline domain yang ditetapkan dalam prompt teknis dan wajib diverifikasi ulang setelah berkas SRS final diunggah. |
-| PRD Pemantauan Stunting | `docs/03_prd_pemantauan_stunting.md` | **Belum tersedia secara fisik** | Kode User Story dan URL rute berstatus **Usulan Baseline** sampai disinkronkan dengan dokumen PRD final. |
+| PRD Pemantauan Stunting | `docs/03_prd_pemantauan_stunting.md` | **Tersedia (Tersinkronisasi)** | Dikonversi dari dokumen PRD final dan diselaraskan dengan kontrak endpoint `src/services/*.js` serta 5 string peran baku di `src/constants/roles.js`. |
 | Design System | `docs/04_design_system.md` | **Belum tersedia secara fisik** | Token visual merujuk pada *Clean Minimalist Healthcare Dashboard* (Light Mode: Primary `#2563EB`, Background `#F8FAFC`, Surface `#FFFFFF`, Border `#E2E8F0`, radius kartu `8px`) yang telah selaras dengan artefak Stitch. |
 | Prototipe Google Stitch | `design/*.html` | **Tersedia (10 berkas HTML)** | Tersedia `MOB-01` dan `WEB-02` s.d. `WEB-10`. Perbedaan terhadap baseline `WEB-01` s.d. `WEB-13` dicatat pada tabel di bawah. |
 

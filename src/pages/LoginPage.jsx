@@ -44,9 +44,11 @@ export function LoginPage() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState(
-    ENV.IS_DEMO_MODE ? 'ratna.sari@dinkes.bandungkab.go.id' : ''
+    ENV.IS_DEMO_MODE || ENV.IS_SUPABASE_MODE ? 'ratna.sari@dinkes.bandungkab.go.id' : ''
   );
-  const [password, setPassword] = useState(ENV.IS_DEMO_MODE ? 'Stunting2026!' : '');
+  const [password, setPassword] = useState(
+    ENV.IS_DEMO_MODE || ENV.IS_SUPABASE_MODE ? 'Stunting2026!' : ''
+  );
   const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({ email: null, password: null });
   const [submitError, setSubmitError] = useState(null);
@@ -217,11 +219,13 @@ export function LoginPage() {
             </button>
           </form>
 
-          {/* Pemilih Akun Pratinjau (Hanya tampil pada mode simulasi lokal) */}
-          {ENV.IS_DEMO_MODE && (
+          {/* Pemilih Akun Pratinjau */}
+          {(ENV.IS_DEMO_MODE || ENV.IS_SUPABASE_MODE) && (
             <div className="mt-5 pt-4 border-t border-border">
               <p className="text-[11px] font-bold uppercase tracking-wider text-text-muted mb-2">
-                Akun Pratinjau Mode Simulasi (Sandi: Stunting2026!)
+                {ENV.IS_SUPABASE_MODE
+                  ? 'Akun Uji Supabase Auth (Sandi: Stunting2026!)'
+                  : 'Akun Pratinjau Mode Simulasi (Sandi: Stunting2026!)'}
               </p>
               <div className="grid grid-cols-1 gap-1.5">
                 {DEMO_ACCOUNTS.map((acc) => (
