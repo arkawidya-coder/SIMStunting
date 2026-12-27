@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB-04: Daftar &amp; Detail Balita</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0311c965c33f967f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-focus': '#2563EB',
+        'success': '#12883E',
+        'success-subtle': '#F0FDF4',
+        'on-success-subtle': '#15803D',
+        'warning': '#B36205',
+        'warning-subtle': '#FFFBEB',
+        'on-warning-subtle': '#B45309',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEF2F2',
+        'on-danger-subtle': '#B91C1C',
+        'info': '#027DBC',
+        'info-subtle': '#F0F9FF',
+        'on-info-subtle': '#0369A1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .card-elevation {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex antialiased">
+
+  <!-- LEFT SIDEBAR (240px) -->
+  <aside class="w-[240px] shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+    <div>
+      <div class="px-lg py-lg border-b border-border flex items-center gap-md">
+        <div class="w-9 h-9 rounded-md bg-primary-subtle border border-border flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">health_and_safety</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary leading-tight">
+            Sistem Pemantauan Stunting
+          </p>
+          <p data-design-text-token="caption" class="text-caption text-text-secondary truncate">
+            Dashboard Kesehatan Masyarakat
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Utama" class="p-md space-y-xs">
+        <a href="../web-02/DashboardRingkasan.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">dashboard</span>
+          <span>Dasbor Ringkasan</span>
+        </a>
+        <a href="../web-03/MonitoringStatusGizi.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">monitor_heart</span>
+          <span>Monitoring Status Gizi</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-primary-subtle text-on-primary-subtle font-body-medium text-body-medium">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">child_care</span>
+          <span>Data Balita</span>
+        </a>
+        <a href="../web-05/ReviewKonflikPengukuran.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">compare_arrows</span>
+          <span>Review Konflik</span>
+        </a>
+        <a href="../web-06/PetaPersebaranStunting.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">map</span>
+          <span>Peta Persebaran Stunting</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-border">
+      <button type="button" class="w-full flex items-center gap-md px-md py-sm rounded-md text-on-danger-subtle hover:bg-danger-subtle font-body-medium text-body-medium transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- RIGHT SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="min-h-[72px] bg-surface border-b border-border px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-text-primary">Daftar &amp; Detail Balita</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-info-subtle text-on-info-subtle border border-border font-label text-label">
+            Data Ilustratif (Prototipe)
+          </span>
+        </div>
+        <p data-design-text-token="caption" class="text-caption text-text-secondary">
+          Inspeksi data balita terotorisasi, hasil WHO LMS terpisah, dan tinjauan potensi duplikasi NIK (blind index)
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg">
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-primary">
+          <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">location_on</span>
+          <span id="topbar-territory">Wilayah Binaan Bojongsoang</span>
+        </span>
+
+        <div class="flex items-center gap-md pl-md border-l border-border">
+          <div class="text-right">
+            <p id="topbar-user-name" class="font-body-medium text-body-medium text-text-primary">Bd. Siti Aminah, S.Tr.Keb</p>
+            <select id="role-switcher" aria-label="Pratinjau Peran Pengguna" class="text-caption text-text-secondary bg-transparent border-0 p-0 pr-lg focus:ring-0 cursor-pointer">
+              <option value="bidan" selected>Bidan/Koordinator (Verifikasi)</option>
+              <option value="kapus">Kepala Puskesmas (Read-Only)</option>
+              <option value="admin">Administrator Sistem (Diblokir 403)</option>
+            </select>
+          </div>
+          <div id="topbar-avatar" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label shrink-0">SA</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-xl space-y-lg">
+
+      <!-- 403 UNAUTHORIZED STATE FOR ADMIN (Hidden by default) -->
+      <section id="forbidden-state" class="hidden bg-surface border border-border rounded-md p-2xl text-center space-y-md card-elevation">
+        <div class="w-12 h-12 rounded-full bg-danger-subtle text-on-danger-subtle flex items-center justify-center mx-auto">
+          <span class="material-symbols-outlined text-h1" aria-hidden="true">lock</span>
+        </div>
+        <div class="space-y-xs max-w-lg mx-auto">
+          <h2 class="font-h2 text-h2 text-text-primary">Akses Ditolak (HTTP 403)</h2>
+          <p class="text-body text-text-secondary">
+            Administrator Sistem tidak diizinkan mengakses data klinis individu balita. Percobaan akses telah dicatat pada log audit sistem.
+          </p>
+        </div>
+      </section>
+
+      <!-- AUTHORIZED CLINICAL CONTENT -->
+      <div id="clinical-content" class="space-y-lg">
+
+        <!-- Read-Only Banner for Kepala Puskesmas -->
+        <div id="readonly-banner" class="hidden bg-info-subtle border border-border rounded-md px-lg py-sm flex items-center gap-sm text-on-info-subtle">
+          <span class="material-symbols-outlined text-h3" aria-hidden="true">visibility</span>
+          <span class="text-body">Mode Pantau (Read-Only): Kepala Puskesmas dapat memantau cakupan wilayah puskesmas tanpa mengubah verifikasi klinis.</span>
+        </div>
+
+        <!-- Tabs + Search/Filter -->
+        <div class="bg-surface border border-border rounded-md p-md card-elevation flex flex-wrap items-center justify-between gap-md">
+          <div role="tablist" aria-label="Kategori Daftar Balita" class="flex items-center gap-sm">
+            <button id="tab-all" type="button" role="tab" aria-selected="true" class="px-md py-sm rounded-md bg-primary text-on-primary font-label text-label transition-colors duration-state-change">
+              Semua Balita (148)
+            </button>
+            <button id="tab-dup" type="button" role="tab" aria-selected="false" class="px-md py-sm rounded-md bg-surface text-text-secondary border border-border hover:bg-surface-muted font-label text-label inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span>Potensi Duplikasi NIK</span>
+              <span class="px-xs rounded-full bg-warning-subtle text-on-warning-subtle">2</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined text-h3 text-text-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Cari nama atau ID balita..." class="h-10 pl-2xl pr-md rounded-md bg-surface border border-border text-body text-text-primary placeholder:text-text-muted focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+            </div>
+            <select aria-label="Filter status verifikasi" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="all">Semua Status</option>
+              <option value="verify">Perlu Verifikasi</option>
+              <option value="stunting">HAZ &lt; -2 SD</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SPLIT VIEW: TABLE (7 cols) + DETAIL PANEL (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+
+          <!-- LEFT: TABLE -->
+          <section class="lg:col-span-7 bg-surface border border-border rounded-md p-lg card-elevation">
+            <!-- Tab 1 Table: Semua Balita -->
+            <div id="panel-all" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border text-label font-label text-text-secondary">
+                    <th class="py-sm pr-md">Nama Balita &amp; NIK</th>
+                    <th class="py-sm px-sm">Usia</th>
+                    <th class="py-sm px-sm">Posyandu</th>
+                    <th class="py-sm px-sm">TB/U (HAZ)</th>
+                    <th class="py-sm pl-sm">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border text-body">
+                  <tr class="bg-primary-subtle cursor-pointer">
+                    <td class="py-md pr-md">
+                      <p class="font-body-medium text-text-primary">An. Raka Pratama (L)</p>
+                      <p class="font-mono text-mono text-text-secondary">NIK: 3204********0012</p>
+                    </td>
+                    <td class="py-md px-sm tabular-nums text-text-secondary">26 bln</td>
+                    <td class="py-md px-sm text-text-secondary">Melati 01</td>
+                    <td class="py-md px-sm tabular-nums font-body-medium text-on-danger-subtle">-2,48 SD</td>
+                    <td class="py-md pl-sm">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning-subtle text-on-warning-subtle border border-border font-label text-label">
+                        Perlu Verifikasi
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-muted cursor-pointer">
+                    <td class="py-md pr-md">
+                      <p class="font-body-medium text-text-primary">An. Nayla Putri (P)</p>
+                      <p class="font-mono text-mono text-text-secondary">NIK: 3204********0045</p>
+                    </td>
+                    <td class="py-md px-sm tabular-nums text-text-secondary">18 bln</td>
+                    <td class="py-md px-sm text-text-secondary">Melati 01</td>
+                    <td class="py-md px-sm tabular-nums font-body-medium text-on-danger-subtle">-2,15 SD</td>
+                    <td class="py-md pl-sm">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle border border-border font-label text-label">
+                        Pendek
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-muted cursor-pointer">
+                    <td class="py-md pr-md">
+                      <p class="font-body-medium text-text-primary">An. Dimas Saputra (L)</p>
+                      <p class="font-mono text-mono text-text-secondary">NIK: 3204********0089</p>
+                    </td>
+                    <td class="py-md px-sm tabular-nums text-text-secondary">31 bln</td>
+                    <td class="py-md px-sm text-text-secondary">Anggrek 03</td>
+                    <td class="py-md px-sm tabular-nums font-body-medium text-on-success-subtle">+0,32 SD</td>
+                    <td class="py-md pl-sm">
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle border border-border font-label text-label">
+                        Normal
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tab 2 Panel: Potensi Duplikasi NIK (Hidden by default) -->
+            <div id="panel-dup" class="hidden space-y-md">
+              <div class="p-md rounded-md bg-warning-subtle border border-border text-on-warning-subtle flex items-start gap-sm">
+                <span class="material-symbols-outlined text-h3 shrink-0" aria-hidden="true">fingerprint</span>
+                <p class="text-body">
+                  Ditemukan kesamaan blind index HMAC-SHA-256 pada 2 catatan balita antar posyandu. Verifikasi sebelum penggabungan data.
+                </p>
+              </div>
+              <div class="p-md rounded-md bg-background border border-border space-y-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono text-text-primary">NIK Termasking: 3204********0077</span>
+                  <span class="px-sm py-xs rounded-full bg-warning-subtle text-on-warning-subtle border border-border font-label text-label">Menunggu Tinjauan</span>
+                </div>
+                <div class="grid grid-cols-2 gap-md text-caption">
+                  <div class="p-sm rounded-md bg-surface border border-border">
+                    <p class="font-body-medium text-text-primary">Catatan A: An. Arka Wijaya</p>
+                    <p class="text-text-secondary">Posyandu Melati 01 · 14 bln</p>
+                  </div>
+                  <div class="p-sm rounded-md bg-surface border border-border">
+                    <p class="font-body-medium text-text-primary">Catatan B: An. Arka W.</p>
+                    <p class="text-text-secondary">Posyandu Anggrek 03 · 14 bln</p>
+                  </div>
+                </div>
+                <button type="button" class="bidan-action h-9 px-md rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label">
+                  Tinjau &amp; Verifikasi Duplikasi
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- RIGHT: DETAIL PROFIL & WHO LMS -->
+          <section class="lg:col-span-5 bg-surface border border-border rounded-md p-lg card-elevation space-y-md">
+            <div class="flex items-start justify-between gap-sm pb-md border-b border-border">
+              <div>
+                <p class="font-label text-label text-primary uppercase">Detail Balita Terpilih</p>
+                <h2 class="font-h2 text-h2 text-text-primary">An. Raka Pratama</h2>
+                <p class="font-mono text-mono text-text-secondary">NIK: 3204********0012 · Laki-laki · 26 bulan</p>
+                <p class="text-caption text-text-secondary mt-xs">Posyandu Melati 01, Kec. Bojongsoang</p>
+              </div>
+              <span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-subtle text-on-warning-subtle border border-border font-label text-label">
+                unclassified_needs_review
+              </span>
+            </div>
+
+            <!-- 3 Separated WHO LMS Z-Score Cards -->
+            <div>
+              <p class="font-label text-label text-text-secondary mb-sm">Hasil Perhitungan WHO LMS (Terpisah)</p>
+              <div class="grid grid-cols-3 gap-sm">
+                <div class="p-sm rounded-md bg-danger-subtle border border-border">
+                  <p class="font-label text-label text-on-danger-subtle">TB/U (z_haz)</p>
+                  <p class="font-h2 text-h2 text-text-primary tabular-nums">-2,48</p>
+                  <p class="text-caption text-on-danger-subtle">Pendek</p>
+                </div>
+                <div class="p-sm rounded-md bg-warning-subtle border border-border">
+                  <p class="font-label text-label text-on-warning-subtle">BB/U (z_waz)</p>
+                  <p class="font-h2 text-h2 text-text-primary tabular-nums">-2,10</p>
+                  <p class="text-caption text-on-warning-subtle">BB Kurang</p>
+                </div>
+                <div class="p-sm rounded-md bg-success-subtle border border-border">
+                  <p class="font-label text-label text-on-success-subtle">BB/TB (z_whz)</p>
+                  <p class="font-h2 text-h2 text-text-primary tabular-nums">-1,12</p>
+                  <p class="text-caption text-on-success-subtle">Gizi Baik</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Historical Z-Score Chart (SVG) -->
+            <div class="p-md rounded-md bg-background border border-border">
+              <div class="flex items-center justify-between mb-xs">
+                <span class="font-label text-label text-text-primary">Tren Historis z_haz (4 Kunjungan)</span>
+                <span class="text-caption text-text-secondary">Batas -2 SD</span>
+              </div>
+              <svg viewBox="0 0 320 90" class="w-full h-24" role="img" aria-label="Grafik tren z-score TB/U">
+                <line x1="20" y1="55" x2="300" y2="55" stroke="#DC2626" stroke-width="1" stroke-dasharray="4 3"></line>
+                <polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="40,42 120,48 200,58 280,64"></polyline>
+                <circle cx="40" cy="42" r="4" fill="#2563EB"></circle>
+                <circle cx="120" cy="48" r="4" fill="#2563EB"></circle>
+                <circle cx="200" cy="58" r="4" fill="#DC2626"></circle>
+                <circle cx="280" cy="64" r="4" fill="#DC2626"></circle>
+                <text x="40" y="84" text-anchor="middle" fill="#64748B" font-size="10">Sep</text>
+                <text x="120" y="84" text-anchor="middle" fill="#64748B" font-size="10">Okt</text>
+                <text x="200" y="84" text-anchor="middle" fill="#64748B" font-size="10">Nov</text>
+                <text x="280" y="84" text-anchor="middle" fill="#64748B" font-size="10">Des</text>
+              </svg>
+            </div>
+
+            <!-- Bidan Verification Action -->
+            <div class="pt-sm border-t border-border flex items-center gap-sm">
+              <button type="button" class="bidan-action flex-1 h-10 px-md rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center justify-center gap-xs transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-h3" aria-hidden="true">verified</span>
+                <span>Verifikasi Hasil Klinis</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabAll = document.getElementById('tab-all');
+      const tabDup = document.getElementById('tab-dup');
+      const panelAll = document.getElementById('panel-all');
+      const panelDup = document.getElementById('panel-dup');
+
+      tabAll.addEventListener('click', function () {
+        tabAll.className = 'px-md py-sm rounded-md bg-primary text-on-primary font-label text-label';
+        tabDup.className = 'px-md py-sm rounded-md bg-surface text-text-secondary border border-border hover:bg-surface-muted font-label text-label inline-flex items-center gap-xs';
+        panelAll.classList.remove('hidden');
+        panelDup.classList.add('hidden');
+      });
+      tabDup.addEventListener('click', function () {
+        tabDup.className = 'px-md py-sm rounded-md bg-primary text-on-primary font-label text-label inline-flex items-center gap-xs';
+        tabAll.className = 'px-md py-sm rounded-md bg-surface text-text-secondary border border-border hover:bg-surface-muted font-label text-label';
+        panelDup.classList.remove('hidden');
+        panelAll.classList.add('hidden');
+      });
+
+      const roleSwitcher = document.getElementById('role-switcher');
+      const clinicalContent = document.getElementById('clinical-content');
+      const forbiddenState = document.getElementById('forbidden-state');
+      const readonlyBanner = document.getElementById('readonly-banner');
+      const bidanActions = document.querySelectorAll('.bidan-action');
+      const userName = document.getElementById('topbar-user-name');
+      const avatar = document.getElementById('topbar-avatar');
+
+      roleSwitcher.addEventListener('change', function () {
+        const val = roleSwitcher.value;
+        forbiddenState.classList.add('hidden');
+        clinicalContent.classList.remove('hidden');
+        readonlyBanner.classList.add('hidden');
+        bidanActions.forEach(function (el) { el.classList.remove('hidden'); });
+
+        if (val === 'bidan') {
+          userName.textContent = 'Bd. Siti Aminah, S.Tr.Keb';
+          avatar.textContent = 'SA';
+        } else if (val === 'kapus') {
+          userName.textContent = 'dr. Hendra Wijaya';
+          avatar.textContent = 'HW';
+          readonlyBanner.classList.remove('hidden');
+          bidanActions.forEach(function (el) { el.classList.add('hidden'); });
+        } else if (val === 'admin') {
+          userName.textContent = 'Budi Santoso, S.Kom';
+          avatar.textContent = 'BS';
+          clinicalContent.classList.add('hidden');
+          forbiddenState.classList.remove('hidden');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

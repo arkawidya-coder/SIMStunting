@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --color-primary-subtle: #EFF6FF;
+  --color-on-primary-subtle: #1D4ED8;
+
+  --color-background: #F8FAFC;
+  --color-on-background: #0F172A;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-surface-muted: #F1F5F9;
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+
+  --color-border: #E2E8F0;
+  --color-border-focus: #2563EB;
+
+  --color-success: #16A34A;
+  --color-success-subtle: #F0FDF4;
+  --color-on-success-subtle: #15803D;
+
+  --color-warning: #D97706;
+  --color-warning-subtle: #FFFBEB;
+  --color-on-warning-subtle: #B45309;
+
+  --color-danger: #DC2626;
+  --color-danger-subtle: #FEF2F2;
+  --color-on-danger-subtle: #B91C1C;
+
+  --color-info: #0284C7;
+  --color-info-subtle: #F0F9FF;
+  --color-on-info-subtle: #0369A1;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+}
+
+.card-elevation {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Penyesuaian gaya peta Leaflet agar selaras dengan Design System Light Mode */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #f1f5f9;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff;
+}
+
+.leaflet-tooltip {
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 11px;
+  padding: 2px 6px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}

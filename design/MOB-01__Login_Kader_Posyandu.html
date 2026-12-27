@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOB-01: Login Kader Posyandu — Sistem Pemantauan Stunting</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0311c965c33f967f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-focus': '#2563EB',
+        'success': '#12883E',
+        'success-subtle': '#F0FDF4',
+        'on-success-subtle': '#15803D',
+        'warning': '#B36205',
+        'warning-subtle': '#FFFBEB',
+        'on-warning-subtle': '#B45309',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEF2F2',
+        'on-danger-subtle': '#B91C1C',
+        'info': '#027DBC',
+        'info-subtle': '#F0F9FF',
+        'on-info-subtle': '#0369A1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .card-elevation {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex flex-col justify-between antialiased">
+
+  <main class="w-full max-w-md mx-auto px-xl pt-2xl pb-lg flex-1 flex flex-col justify-center">
+
+    <!-- Brand & Header -->
+    <header class="text-center mb-xl">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-primary-subtle border border-border text-primary mb-md">
+        <span class="material-symbols-outlined text-display" aria-hidden="true">health_and_safety</span>
+      </div>
+      <h1 data-design-text-token="h1" class="font-h1 text-h1 text-text-primary mb-xs">
+        Sistem Pemantauan Stunting
+      </h1>
+      <p data-design-text-token="body" class="text-body text-text-secondary">
+        Pencatatan dan Pemantauan Gizi Balita
+      </p>
+    </header>
+
+    <!-- Login Card -->
+    <section aria-labelledby="login-heading" class="bg-surface border border-border rounded-lg p-xl card-elevation">
+      <div class="mb-lg">
+        <h2 id="login-heading" data-design-text-token="h2" class="font-h2 text-h2 text-text-primary mb-xs">
+          Selamat Datang
+        </h2>
+        <p data-design-text-token="body" class="text-body text-text-secondary">
+          Masuk menggunakan akun yang diberikan oleh administrator.
+        </p>
+      </div>
+
+      <!-- Dynamic State Alert Banner -->
+      <div id="state-alert" role="alert" data-component-id="alert-login-status" data-component-type="alert" data-component-variant="error" class="hidden mb-lg p-md rounded-md border border-border flex items-start gap-md">
+        <span id="state-alert-icon" class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">error</span>
+        <div class="flex-1 space-y-sm">
+          <p id="state-alert-text" data-design-text-token="body" class="text-body"></p>
+          <button id="offline-session-btn" type="button" data-component-id="button-offline-recovery" data-component-type="button" data-component-variant="secondary" class="hidden w-full min-h-[40px] px-md py-xs rounded-md bg-surface hover:bg-surface-muted text-primary border border-border font-body-medium text-body-medium transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+            <span data-design-text-token="body-medium">Lanjutkan Sesi Luring</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-lg" novalidate>
+        <!-- Email Field -->
+        <div data-component-id="input-field-email" data-component-type="input-field" data-component-variant="text">
+          <label for="email-input" data-design-text-token="label" class="block font-label text-label text-text-primary mb-xs">
+            Email
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-h2 text-text-muted absolute left-md pointer-events-none" aria-hidden="true">mail</span>
+            <input id="email-input" name="email" type="email" inputmode="email" autocomplete="username" placeholder="kader@posyandu.id" value="siti.rahma@posyandu.id" class="w-full h-12 pl-2xl pr-md rounded-md bg-surface border border-border text-body text-text-primary placeholder:text-text-muted focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle transition-colors duration-state-change ease-state-change disabled:bg-surface-muted disabled:text-text-muted disabled:cursor-not-allowed">
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="with-icon">
+          <label for="password-input" data-design-text-token="label" class="block font-label text-label text-text-primary mb-xs">
+            Kata Sandi
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-h2 text-text-muted absolute left-md pointer-events-none" aria-hidden="true">lock</span>
+            <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" value="posyandu2026" class="w-full h-12 pl-2xl pr-3xl rounded-md bg-surface border border-border text-body text-text-primary placeholder:text-text-muted focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle transition-colors duration-state-change ease-state-change disabled:bg-surface-muted disabled:text-text-muted disabled:cursor-not-allowed">
+            <button id="toggle-password-btn" type="button" data-component-id="button-toggle-password" data-component-type="button" data-component-variant="icon" aria-label="Tampilkan kata sandi" class="absolute right-xs w-10 h-10 inline-flex items-center justify-center rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-h2" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="submit-btn" type="submit" data-component-id="button-login-submit" data-component-type="button" data-component-variant="primary" class="w-full h-12 px-xl rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center justify-center gap-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 disabled:opacity-70 disabled:cursor-not-allowed">
+          <span id="submit-spinner" class="hidden w-5 h-5 border-2 border-on-primary border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
+          <span id="submit-label" data-design-text-token="body-medium">Masuk ke Sistem</span>
+        </button>
+      </form>
+
+      <!-- Informational Note (No Public Registration) -->
+      <div class="mt-lg pt-lg border-t border-border flex items-start gap-sm text-text-secondary">
+        <span class="material-symbols-outlined text-h3 text-info shrink-0 mt-xs" aria-hidden="true">info</span>
+        <p data-design-text-token="caption" class="text-caption text-text-secondary">
+          Belum memiliki akun? Hubungi Administrator Sistem.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Connection Status + State Preview Switcher -->
+  <footer class="w-full max-w-md mx-auto px-xl pb-xl space-y-md text-center">
+    <div class="flex flex-col items-center gap-sm">
+      <span id="network-badge" role="status" data-component-id="badge-network-status" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-subtle text-on-success-subtle border border-border">
+        <span id="network-badge-icon" class="material-symbols-outlined text-h3" aria-hidden="true">cloud_done</span>
+        <span id="network-badge-text" data-design-text-token="label" class="font-label text-label">Status Jaringan: Online</span>
+      </span>
+      <p data-design-text-token="caption" class="text-caption text-text-muted">
+        Sistem Pemantauan Stunting
+      </p>
+    </div>
+
+    <!-- Unobtrusive State Preview Switcher for Design Review -->
+    <nav aria-label="Pratinjau Status Layar" class="pt-sm border-t border-border">
+      <p data-design-text-token="caption" class="text-caption text-text-muted mb-xs">Pratinjau Status</p>
+      <div class="flex flex-wrap items-center justify-center gap-xs">
+        <button type="button" data-preview-state="default" class="state-chip px-sm py-xs rounded-full text-caption font-label bg-primary text-on-primary transition-colors duration-state-change">Default</button>
+        <button type="button" data-preview-state="loading" class="state-chip px-sm py-xs rounded-full text-caption font-label bg-surface text-text-secondary border border-border hover:bg-surface-muted transition-colors duration-state-change">Memuat</button>
+        <button type="button" data-preview-state="invalid" class="state-chip px-sm py-xs rounded-full text-caption font-label bg-surface text-text-secondary border border-border hover:bg-surface-muted transition-colors duration-state-change">Gagal</button>
+        <button type="button" data-preview-state="offline" class="state-chip px-sm py-xs rounded-full text-caption font-label bg-surface text-text-secondary border border-border hover:bg-surface-muted transition-colors duration-state-change">Luring</button>
+        <button type="button" data-preview-state="expired" class="state-chip px-sm py-xs rounded-full text-caption font-label bg-surface text-text-secondary border border-border hover:bg-surface-muted transition-colors duration-state-change">Kedaluwarsa</button>
+      </div>
+    </nav>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      const togglePasswordBtn = document.getElementById('toggle-password-btn');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitSpinner = document.getElementById('submit-spinner');
+      const submitLabel = document.getElementById('submit-label');
+
+      const stateAlert = document.getElementById('state-alert');
+      const stateAlertIcon = document.getElementById('state-alert-icon');
+      const stateAlertText = document.getElementById('state-alert-text');
+      const offlineSessionBtn = document.getElementById('offline-session-btn');
+
+      const networkBadge = document.getElementById('network-badge');
+      const networkBadgeIcon = document.getElementById('network-badge-icon');
+      const networkBadgeText = document.getElementById('network-badge-text');
+
+      const stateChips = document.querySelectorAll('.state-chip');
+
+      // Show / Hide Password Toggle
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+
+      function setNetworkOnline(online) {
+        if (online) {
+          networkBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-subtle text-on-success-subtle border border-border';
+          networkBadgeIcon.textContent = 'cloud_done';
+          networkBadgeText.textContent = 'Status Jaringan: Online';
+        } else {
+          networkBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-warning-subtle text-on-warning-subtle border border-border';
+          networkBadgeIcon.textContent = 'cloud_off';
+          networkBadgeText.textContent = 'Status Jaringan: Offline';
+        }
+      }
+
+      function applyState(state) {
+        // Reset controls
+        emailInput.disabled = false;
+        passwordInput.disabled = false;
+        togglePasswordBtn.disabled = false;
+        submitBtn.disabled = false;
+        submitSpinner.classList.add('hidden');
+        submitLabel.textContent = 'Masuk ke Sistem';
+        stateAlert.classList.add('hidden');
+        offlineSessionBtn.classList.add('hidden');
+        emailInput.removeAttribute('aria-invalid');
+        passwordInput.removeAttribute('aria-invalid');
+        emailInput.classList.remove('border-danger');
+        passwordInput.classList.remove('border-danger');
+        setNetworkOnline(true);
+
+        // Update preview chips
+        stateChips.forEach(function (chip) {
+          if (chip.dataset.previewState === state) {
+            chip.className = 'state-chip px-sm py-xs rounded-full text-caption font-label bg-primary text-on-primary transition-colors duration-state-change';
+          } else {
+            chip.className = 'state-chip px-sm py-xs rounded-full text-caption font-label bg-surface text-text-secondary border border-border hover:bg-surface-muted transition-colors duration-state-change';
+          }
+        });
+
+        if (state === 'loading') {
+          emailInput.disabled = true;
+          passwordInput.disabled = true;
+          togglePasswordBtn.disabled = true;
+          submitBtn.disabled = true;
+          submitSpinner.classList.remove('hidden');
+          submitLabel.textContent = 'Memverifikasi akun...';
+        } else if (state === 'invalid') {
+          stateAlert.className = 'mb-lg p-md rounded-md bg-danger-subtle border border-border text-on-danger-subtle flex items-start gap-md';
+          stateAlertIcon.textContent = 'error';
+          stateAlertText.textContent = 'Email atau kata sandi tidak sesuai.';
+          emailInput.setAttribute('aria-invalid', 'true');
+          passwordInput.setAttribute('aria-invalid', 'true');
+          emailInput.classList.add('border-danger');
+          passwordInput.classList.add('border-danger');
+        } else if (state === 'offline') {
+          setNetworkOnline(false);
+          stateAlert.className = 'mb-lg p-md rounded-md bg-warning-subtle border border-border text-on-warning-subtle flex items-start gap-md';
+          stateAlertIcon.textContent = 'wifi_off';
+          stateAlertText.textContent = 'Tidak ada koneksi internet. Periksa jaringan Anda.';
+          offlineSessionBtn.classList.remove('hidden');
+          submitBtn.disabled = true;
+        } else if (state === 'expired') {
+          stateAlert.className = 'mb-lg p-md rounded-md bg-warning-subtle border border-border text-on-warning-subtle flex items-start gap-md';
+          stateAlertIcon.textContent = 'schedule';
+          stateAlertText.textContent = 'Sesi Anda telah berakhir. Silakan masuk kembali.';
+        }
+      }
+
+      stateChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          applyState(chip.dataset.previewState);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyState('loading');
+      });
+    })();
+  </script>
+
+
+</body></html>

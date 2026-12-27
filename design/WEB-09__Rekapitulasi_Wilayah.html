@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB-09: Rekapitulasi Wilayah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0311c965c33f967f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-focus': '#2563EB',
+        'success': '#12883E',
+        'success-subtle': '#F0FDF4',
+        'on-success-subtle': '#15803D',
+        'warning': '#B36205',
+        'warning-subtle': '#FFFBEB',
+        'on-warning-subtle': '#B45309',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEF2F2',
+        'on-danger-subtle': '#B91C1C',
+        'info': '#027DBC',
+        'info-subtle': '#F0F9FF',
+        'on-info-subtle': '#0369A1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .card-elevation {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex antialiased">
+
+  <!-- LEFT SIDEBAR (240px) -->
+  <aside class="w-[240px] shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+    <div>
+      <div class="px-lg py-lg border-b border-border flex items-center gap-md">
+        <div class="w-9 h-9 rounded-md bg-primary-subtle border border-border flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">health_and_safety</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary leading-tight">
+            Sistem Pemantauan Stunting
+          </p>
+          <p data-design-text-token="caption" class="text-caption text-text-secondary truncate">
+            Dashboard Kesehatan Masyarakat
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Utama" class="p-md space-y-xs">
+        <a href="../web-02/DashboardRingkasan.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">dashboard</span>
+          <span>Dasbor Ringkasan</span>
+        </a>
+        <a href="../web-03/MonitoringStatusGizi.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">monitor_heart</span>
+          <span>Monitoring Status Gizi</span>
+        </a>
+        <a href="../web-06/PetaPersebaranStunting.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">map</span>
+          <span>Peta Persebaran Stunting</span>
+        </a>
+        <a href="../web-07/AnalisisZonaPrioritas.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">radar</span>
+          <span>Analisis Zona Prioritas</span>
+        </a>
+        <a href="../web-08/KandidatDapurMBG.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">soup_kitchen</span>
+          <span>Kandidat Dapur MBG</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-primary-subtle text-on-primary-subtle font-body-medium text-body-medium">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">summarize</span>
+          <span>Rekapitulasi Wilayah</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-border">
+      <button type="button" class="w-full flex items-center gap-md px-md py-sm rounded-md text-on-danger-subtle hover:bg-danger-subtle font-body-medium text-body-medium transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- RIGHT SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="min-h-[72px] bg-surface border-b border-border px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-text-primary">Rekapitulasi Wilayah</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-info-subtle text-on-info-subtle border border-border font-label text-label">
+            Data Ilustratif (Prototipe)
+          </span>
+        </div>
+        <p data-design-text-token="caption" class="text-caption text-text-secondary">
+          Laporan tabular agregat capaian penimbangan dan distribusi status gizi WHO LMS (HAZ, WAZ, WHZ terpisah) per desa dan posyandu
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span id="scope-chip" class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-primary">
+            <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">location_city</span>
+            <span>Cakupan: <strong>Kab. Bandung</strong></span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-success-subtle border border-border text-caption text-on-success-subtle">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">sync</span>
+            <span>Data terakhir diperbarui: 27 Des 2026, 09:30 WIB</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-md pl-md border-l border-border">
+          <div class="text-right">
+            <p id="topbar-user-name" class="font-body-medium text-body-medium text-text-primary">dr. Ratna Sari, M.KM</p>
+            <select id="role-switcher" aria-label="Pratinjau Peran Pengguna" class="text-caption text-text-secondary bg-transparent border-0 p-0 pr-lg focus:ring-0 cursor-pointer">
+              <option value="dinkes" selected>Dinas Kesehatan Kabupaten</option>
+              <option value="kapus">Kepala Puskesmas (Bojongsoang)</option>
+            </select>
+          </div>
+          <div id="topbar-avatar" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label shrink-0">RS</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-xl space-y-lg flex flex-col">
+
+      <!-- FILTER & REPORT CONTROLS -->
+      <section aria-label="Filter Laporan Rekapitulasi" class="bg-surface border border-border rounded-md p-md card-elevation flex flex-wrap items-end justify-between gap-md">
+        <div class="flex flex-wrap items-end gap-md">
+          <div>
+            <label for="rekap-periode" class="block font-label text-label text-text-primary mb-xs">Periode</label>
+            <select id="rekap-periode" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="2026-12" selected>Desember 2026</option>
+              <option value="2026-11">November 2026</option>
+              <option value="2026-10">Oktober 2026</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="rekap-wilayah" class="block font-label text-label text-text-primary mb-xs">Wilayah Kerja</label>
+            <select id="rekap-wilayah" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="all" selected>Semua Kecamatan (Kab. Bandung)</option>
+              <option value="bojongsoang">Kec. Bojongsoang</option>
+              <option value="dayeuhkolot">Kec. Dayeuhkolot</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="rekap-tingkat" class="block font-label text-label text-text-primary mb-xs">Tingkat Agregasi</label>
+            <select id="rekap-tingkat" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="posyandu" selected>Per Posyandu</option>
+              <option value="desa">Per Desa / Kelurahan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <button id="toggle-empty-btn" type="button" class="h-10 px-md rounded-md bg-surface hover:bg-surface-muted text-text-secondary border border-border font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">filter_alt_off</span>
+            <span id="toggle-empty-label">Simulasi Kosong</span>
+          </button>
+
+          <button id="export-btn" type="button" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">table_view</span>
+            <span>Ekspor Rekap</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- EXPORT VALIDATION NOTICE (Hidden by default, shown on click) -->
+      <div id="export-notice" hidden role="status" class="bg-info-subtle border border-border rounded-md px-lg py-sm flex items-center justify-between gap-sm text-on-info-subtle">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-h3" aria-hidden="true">info</span>
+          <span class="text-body">Fitur <strong>Ekspor Rekap</strong> berstatus <em>Could Have</em> (Perlu Validasi hak akses ekspor CSV/XLSX pada tahap rilis produksi).</span>
+        </div>
+        <button id="close-export-notice" type="button" class="font-label text-label hover:underline">Tutup</button>
+      </div>
+
+      <!-- SUMMARY KPI STRIP (4 Cards) -->
+      <section aria-label="Ringkasan Agregat Wilayah" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+        <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+          <p class="text-caption text-text-secondary">Total Sasaran Balita</p>
+          <p class="font-display text-display text-text-primary tabular-nums">1.480</p>
+          <p class="text-caption text-text-secondary">Terdaftar pada wilayah terpilih</p>
+        </article>
+
+        <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+          <p class="text-caption text-text-secondary">Balita Diukur &amp; Cakupan</p>
+          <p class="font-display text-display text-primary tabular-nums">1.302 <span class="font-h3 text-h3 text-on-success-subtle">(88,0%)</span></p>
+          <p class="text-caption text-text-secondary">Pengukuran valid periode Des 2026</p>
+        </article>
+
+        <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+          <p class="text-caption text-text-secondary">Stunting (HAZ &lt; -2 SD)</p>
+          <p class="font-display text-display text-danger tabular-nums">182 <span class="font-h3 text-h3 text-text-secondary">(14,0%)</span></p>
+          <p class="text-caption text-text-secondary">Indeks TB/U terpisah dari WAZ &amp; WHZ</p>
+        </article>
+
+        <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+          <p class="text-caption text-text-secondary">Unit Terlapor</p>
+          <p class="font-display text-display text-text-primary tabular-nums">6 <span class="font-h3 text-h3 text-text-secondary">Posyandu</span></p>
+          <p class="text-caption text-text-secondary">3 Desa · 2 Kecamatan</p>
+        </article>
+      </section>
+
+      <!-- EMPTY STATE -->
+      <section id="empty-state" hidden class="bg-surface border border-border rounded-md p-xl card-elevation flex flex-col items-center justify-center text-center min-h-[360px] space-y-md">
+        <div class="w-12 h-12 rounded-full bg-surface-muted text-text-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-h1" aria-hidden="true">summarize</span>
+        </div>
+        <div class="space-y-xs max-w-prose">
+          <h2 class="font-h2 text-h2 text-text-primary">Belum ada data rekapitulasi pada periode ini</h2>
+          <p class="text-body text-text-secondary">
+            Tidak ditemukan catatan penimbangan teragregasi untuk kombinasi periode dan wilayah kerja yang dipilih.
+          </p>
+        </div>
+        <button id="restore-btn" type="button" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h3" aria-hidden="true">refresh</span>
+          <span>Tampilkan Data Rekapitulasi</span>
+        </button>
+      </section>
+
+      <!-- TABULAR AGGREGATE REPORT -->
+      <section id="table-section" aria-label="Tabel Rekapitulasi Wilayah" class="bg-surface border border-border rounded-md overflow-hidden card-elevation flex flex-col">
+        <div class="px-lg py-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+          <div>
+            <h2 id="table-heading" class="font-h2 text-h2 text-text-primary">Rekapitulasi Capaian &amp; Status Gizi per Posyandu</h2>
+            <p class="text-caption text-text-secondary">Kolom HAZ, WAZ, dan WHZ disajikan terpisah sesuai standar WHO LMS tanpa skor gabungan</p>
+          </div>
+          <span class="px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-secondary tabular-nums">
+            Menampilkan 6 baris agregat
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-muted border-b border-border text-label font-label text-text-secondary">
+                <th scope="col" class="px-lg py-md">Posyandu / Desa</th>
+                <th scope="col" class="px-md py-md">Kecamatan</th>
+                <th scope="col" class="px-md py-md text-right">Sasaran</th>
+                <th scope="col" class="px-md py-md text-right">Diukur</th>
+                <th scope="col" class="px-md py-md text-right">Cakupan</th>
+                <th scope="col" class="px-md py-md text-right">HAZ &lt; -2 (Stunting)</th>
+                <th scope="col" class="px-md py-md text-right">WAZ &lt; -2 (BB Kurang)</th>
+                <th scope="col" class="px-lg py-md text-right">WHZ &lt; -2 (Gizi Kurang)</th>
+              </tr>
+            </thead>
+            <tbody id="rekap-tbody" class="divide-y divide-border text-body">
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-lg py-md">
+                  <p class="font-body-medium text-text-primary">Posyandu Melati 01</p>
+                  <p class="text-caption text-text-secondary">Desa Cipagalo</p>
+                </td>
+                <td class="px-md py-md text-text-secondary">Bojongsoang</td>
+                <td class="px-md py-md text-right tabular-nums">280</td>
+                <td class="px-md py-md text-right tabular-nums">248</td>
+                <td class="px-md py-md text-right tabular-nums font-body-medium text-on-success-subtle">88,6%</td>
+                <td class="px-md py-md text-right tabular-nums">
+                  <span class="px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle font-label text-label">42 (16,9%)</span>
+                </td>
+                <td class="px-md py-md text-right tabular-nums text-text-primary">29 (11,7%)</td>
+                <td class="px-lg py-md text-right tabular-nums text-text-primary">18 (7,3%)</td>
+              </tr>
+
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-lg py-md">
+                  <p class="font-body-medium text-text-primary">Posyandu Kenanga 04</p>
+                  <p class="text-caption text-text-secondary">Desa Lengkong</p>
+                </td>
+                <td class="px-md py-md text-text-secondary">Bojongsoang</td>
+                <td class="px-md py-md text-right tabular-nums">245</td>
+                <td class="px-md py-md text-right tabular-nums">212</td>
+                <td class="px-md py-md text-right tabular-nums font-body-medium text-on-success-subtle">86,5%</td>
+                <td class="px-md py-md text-right tabular-nums">
+                  <span class="px-sm py-xs rounded-full bg-warning-subtle text-on-warning-subtle font-label text-label">28 (13,2%)</span>
+                </td>
+                <td class="px-md py-md text-right tabular-nums text-text-primary">21 (9,9%)</td>
+                <td class="px-lg py-md text-right tabular-nums text-text-primary">14 (6,6%)</td>
+              </tr>
+
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-lg py-md">
+                  <p class="font-body-medium text-text-primary">Posyandu Anggrek 02</p>
+                  <p class="text-caption text-text-secondary">Desa Cipagalo</p>
+                </td>
+                <td class="px-md py-md text-text-secondary">Bojongsoang</td>
+                <td class="px-md py-md text-right tabular-nums">230</td>
+                <td class="px-md py-md text-right tabular-nums">205</td>
+                <td class="px-md py-md text-right tabular-nums font-body-medium text-on-success-subtle">89,1%</td>
+                <td class="px-md py-md text-right tabular-nums">
+                  <span class="px-sm py-xs rounded-full bg-warning-subtle text-on-warning-subtle font-label text-label">26 (12,7%)</span>
+                </td>
+                <td class="px-md py-md text-right tabular-nums text-text-primary">19 (9,3%)</td>
+                <td class="px-lg py-md text-right tabular-nums text-text-primary">11 (5,4%)</td>
+              </tr>
+
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-lg py-md">
+                  <p class="font-body-medium text-text-primary">Posyandu Mawar 02</p>
+                  <p class="text-caption text-text-secondary">Desa Citeureup</p>
+                </td>
+                <td class="px-md py-md text-text-secondary">Dayeuhkolot</td>
+                <td class="px-md py-md text-right tabular-nums">260</td>
+                <td class="px-md py-md text-right tabular-nums">224</td>
+                <td class="px-md py-md text-right tabular-nums font-body-medium text-on-success-subtle">86,2%</td>
+                <td class="px-md py-md text-right tabular-nums">
+                  <span class="px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label">12 (5,4%)</span>
+                </td>
+                <td class="px-md py-md text-right tabular-nums text-text-primary">15 (6,7%)</td>
+                <td class="px-lg py-md text-right tabular-nums text-text-primary">9 (4,0%)</td>
+              </tr>
+
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-lg py-md">
+                  <p class="font-body-medium text-text-primary">Posyandu Dahlia 03</p>
+                  <p class="text-caption text-text-secondary">Desa Citeureup</p>
+                </td>
+                <td class="px-md py-md text-text-secondary">Dayeuhkolot</td>
+                <td class="px-md py-md text-right tabular-nums">245</td>
+                <td class="px-md py-md text-right tabular-nums">218</td>
+                <td class="px-md py-md text-right tabular-nums font-body-medium text-on-success-subtle">89,0%</td>
+                <td class="px-md py-md text-right tabular-nums">
+                  <span class="px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle font-label text-label">44 (20,2%)</span>
+                </td>
+                <td class="px-md py-md text-right tabular-nums text-text-primary">31 (14,2%)</td>
+                <td class="px-lg py-md text-right tabular-nums text-text-primary">17 (7,8%)</td>
+              </tr>
+
+              <tr class="hover:bg-background transition-colors duration-state-change">
+                <td class="px-lg py-md">
+                  <p class="font-body-medium text-text-primary">Posyandu Cempaka 05</p>
+                  <p class="text-caption text-text-secondary">Desa Lengkong</p>
+                </td>
+                <td class="px-md py-md text-text-secondary">Bojongsoang</td>
+                <td class="px-md py-md text-right tabular-nums">220</td>
+                <td class="px-md py-md text-right tabular-nums">195</td>
+                <td class="px-md py-md text-right tabular-nums font-body-medium text-on-success-subtle">88,6%</td>
+                <td class="px-md py-md text-right tabular-nums">
+                  <span class="px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle font-label text-label">30 (15,4%)</span>
+                </td>
+                <td class="px-md py-md text-right tabular-nums text-text-primary">22 (11,3%)</td>
+                <td class="px-lg py-md text-right tabular-nums text-text-primary">12 (6,2%)</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-surface-muted border-t-2 border-border font-body-medium text-text-primary">
+                <td class="px-lg py-md" colspan="2">Total Agregat Wilayah Terpilih</td>
+                <td class="px-md py-md text-right tabular-nums">1.480</td>
+                <td class="px-md py-md text-right tabular-nums">1.302</td>
+                <td class="px-md py-md text-right tabular-nums text-on-success-subtle">88,0%</td>
+                <td class="px-md py-md text-right tabular-nums text-on-danger-subtle">182 (14,0%)</td>
+                <td class="px-md py-md text-right tabular-nums">137 (10,5%)</td>
+                <td class="px-lg py-md text-right tabular-nums">81 (6,2%)</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const roleSwitcher = document.getElementById('role-switcher');
+      const wilayahSelect = document.getElementById('rekap-wilayah');
+      const tingkatSelect = document.getElementById('rekap-tingkat');
+      const tableHeading = document.getElementById('table-heading');
+      const scopeChip = document.getElementById('scope-chip');
+      const topbarName = document.getElementById('topbar-user-name');
+      const topbarAvatar = document.getElementById('topbar-avatar');
+
+      const toggleEmptyBtn = document.getElementById('toggle-empty-btn');
+      const toggleEmptyLabel = document.getElementById('toggle-empty-label');
+      const restoreBtn = document.getElementById('restore-btn');
+      const emptyState = document.getElementById('empty-state');
+      const tableSection = document.getElementById('table-section');
+
+      const exportBtn = document.getElementById('export-btn');
+      const exportNotice = document.getElementById('export-notice');
+      const closeExportNotice = document.getElementById('close-export-notice');
+
+      let isEmpty = false;
+
+      function setEmpty(empty) {
+        isEmpty = empty;
+        emptyState.hidden = !empty;
+        tableSection.hidden = empty;
+        toggleEmptyLabel.textContent = empty ? 'Tampilkan Rekap' : 'Simulasi Kosong';
+      }
+
+      if (toggleEmptyBtn) {
+        toggleEmptyBtn.addEventListener('click', function () {
+          setEmpty(!isEmpty);
+        });
+      }
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', function () {
+          setEmpty(false);
+        });
+      }
+
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          exportNotice.hidden = false;
+        });
+      }
+      if (closeExportNotice) {
+        closeExportNotice.addEventListener('click', function () {
+          exportNotice.hidden = true;
+        });
+      }
+
+      if (tingkatSelect) {
+        tingkatSelect.addEventListener('change', function () {
+          tableHeading.textContent = tingkatSelect.value === 'desa'
+            ? 'Rekapitulasi Capaian & Status Gizi per Desa / Kelurahan'
+            : 'Rekapitulasi Capaian & Status Gizi per Posyandu';
+        });
+      }
+
+      if (roleSwitcher) {
+        roleSwitcher.addEventListener('change', function () {
+          if (roleSwitcher.value === 'kapus') {
+            topbarName.textContent = 'dr. Hendra Wijaya';
+            topbarAvatar.textContent = 'HW';
+            wilayahSelect.value = 'bojongsoang';
+            wilayahSelect.disabled = true;
+            scopeChip.innerHTML = '<span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">location_city</span><span>Cakupan: <strong>Puskesmas Bojongsoang</strong></span>';
+          } else {
+            topbarName.textContent = 'dr. Ratna Sari, M.KM';
+            topbarAvatar.textContent = 'RS';
+            wilayahSelect.disabled = false;
+            wilayahSelect.value = 'all';
+            scopeChip.innerHTML = '<span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">location_city</span><span>Cakupan: <strong>Kab. Bandung</strong></span>';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

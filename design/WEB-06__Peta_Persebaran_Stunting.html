@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB-06: Peta Persebaran Stunting</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0311c965c33f967f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-focus': '#2563EB',
+        'success': '#12883E',
+        'success-subtle': '#F0FDF4',
+        'on-success-subtle': '#15803D',
+        'warning': '#B36205',
+        'warning-subtle': '#FFFBEB',
+        'on-warning-subtle': '#B45309',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEF2F2',
+        'on-danger-subtle': '#B91C1C',
+        'info': '#027DBC',
+        'info-subtle': '#F0F9FF',
+        'on-info-subtle': '#0369A1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .card-elevation {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex antialiased">
+
+  <!-- LEFT SIDEBAR (240px) -->
+  <aside class="w-[240px] shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+    <div>
+      <!-- Application Identity -->
+      <div class="px-lg py-lg border-b border-border flex items-center gap-md">
+        <div class="w-9 h-9 rounded-md bg-primary-subtle border border-border flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">health_and_safety</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary leading-tight">
+            Sistem Pemantauan Stunting
+          </p>
+          <p data-design-text-token="caption" class="text-caption text-text-secondary truncate">
+            Dashboard Kesehatan Masyarakat
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Navigasi Utama" class="p-md space-y-xs">
+        <a href="../web-02/DashboardRingkasan.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">dashboard</span>
+          <span>Dasbor Ringkasan</span>
+        </a>
+        <a href="../web-03/MonitoringStatusGizi.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">monitor_heart</span>
+          <span>Monitoring Status Gizi</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-primary-subtle text-on-primary-subtle font-body-medium text-body-medium">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">map</span>
+          <span>Peta Persebaran Stunting</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">radar</span>
+          <span>Analisis Zona Prioritas</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">soup_kitchen</span>
+          <span>Kandidat Dapur MBG</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">summarize</span>
+          <span>Rekapitulasi Wilayah</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Logout Button -->
+    <div class="p-md border-t border-border">
+      <button type="button" data-component-id="button-logout" data-component-type="button" data-component-variant="secondary" class="w-full flex items-center gap-md px-md py-sm rounded-md text-on-danger-subtle hover:bg-danger-subtle font-body-medium text-body-medium transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus">
+        <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- RIGHT SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR (~72px) -->
+    <header class="min-h-[72px] bg-surface border-b border-border px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-text-primary">Peta Persebaran Stunting</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-info-subtle text-on-info-subtle border border-border font-label text-label">
+            Data Ilustratif (Prototipe)
+          </span>
+        </div>
+        <p data-design-text-token="caption" class="text-caption text-text-secondary">
+          Visualisasi spasial teragregasi tingkat posyandu dan wilayah kerja (SRID 4326, bebas PII balita)
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-primary">
+            <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">location_on</span>
+            <span id="topbar-territory">Kab. Bandung</span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-primary">
+            <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">calendar_month</span>
+            <span>Desember 2026</span>
+          </span>
+          <span title="Menunjukkan pembaruan data server berhasil terakhir, bukan waktu pengukuran lapangan terbaru." class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-success-subtle border border-border text-caption text-on-success-subtle">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">sync</span>
+            <span>Data terakhir diperbarui: 27 Des 2026, 09:30 WIB</span>
+          </span>
+        </div>
+
+        <!-- User Profile + Role Preview Selector -->
+        <div class="flex items-center gap-md pl-md border-l border-border">
+          <div class="text-right">
+            <p id="topbar-user-name" data-design-text-token="body-medium" class="font-body-medium text-body-medium text-text-primary">
+              dr. Ratna Sari, M.KM
+            </p>
+            <div class="flex items-center justify-end gap-xs">
+              <label for="role-switcher" class="sr-only">Pilih Peran Pengguna</label>
+              <select id="role-switcher" aria-label="Pratinjau Peran Pengguna" class="text-caption text-text-secondary bg-transparent border-0 p-0 pr-lg focus:ring-0 cursor-pointer">
+                <option value="dinkes" selected>Dinas Kesehatan Kabupaten</option>
+                <option value="kapus">Kepala Puskesmas</option>
+                <option value="bidan">Bidan/Koordinator</option>
+              </select>
+            </div>
+          </div>
+          <div id="topbar-avatar" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label shrink-0" aria-hidden="true">
+            RS
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-xl space-y-lg flex flex-col">
+
+      <!-- FILTER PANEL -->
+      <section aria-label="Filter Peta Persebaran" class="bg-surface border border-border rounded-md p-md card-elevation">
+        <form id="filter-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-md items-end">
+          <div>
+            <label for="filter-wilayah" data-design-text-token="label" class="block font-label text-label text-text-primary mb-xs">Wilayah</label>
+            <select id="filter-wilayah" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="all">Semua Kecamatan (Kab. Bandung)</option>
+              <option value="bojongsoang">Kec. Bojongsoang</option>
+              <option value="dayeuhkolot">Kec. Dayeuhkolot</option>
+              <option value="baleendah">Kec. Baleendah</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-puskesmas" data-design-text-token="label" class="block font-label text-label text-text-primary mb-xs">Puskesmas</label>
+            <select id="filter-puskesmas" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="all">Semua Puskesmas</option>
+              <option value="pkm-bojongsoang">Puskesmas Bojongsoang</option>
+              <option value="pkm-dayeuhkolot">Puskesmas Dayeuhkolot</option>
+              <option value="pkm-baleendah">Puskesmas Baleendah</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-periode" data-design-text-token="label" class="block font-label text-label text-text-primary mb-xs">Periode Pengukuran</label>
+            <select id="filter-periode" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="2026-12">Desember 2026</option>
+              <option value="2026-11">November 2026</option>
+              <option value="2026-q4">Triwulan IV 2026</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-kategori" data-design-text-token="label" class="block font-label text-label text-text-primary mb-xs">Status Peta</label>
+            <select id="map-state-select" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="normal" selected>Normal (Data Aktif)</option>
+              <option value="empty">Kosong (Tanpa Kasus)</option>
+              <option value="error">Galat Muat Peta</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2 flex flex-wrap items-center gap-sm">
+            <button type="submit" data-component-id="button-apply-filter" data-component-type="button" data-component-variant="primary" class="flex-1 h-10 px-md rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center justify-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">filter_alt</span>
+              <span>Terapkan Filter</span>
+            </button>
+            <button id="btn-zone-analysis" type="button" data-component-id="button-zone-analysis" data-component-type="button" data-component-variant="secondary" class="h-10 px-md rounded-md bg-surface hover:bg-surface-muted text-primary border border-border font-body-medium text-body-medium inline-flex items-center justify-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">radar</span>
+              <span>Analisis Zona</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- WEBGIS WORKSPACE: MAP CONTAINER (8 cols) + LAYER/LEGEND/POPUP SIDE PANEL (4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg flex-1">
+
+        <!-- MAP CONTAINER -->
+        <section aria-label="Peta WebGIS Agregat Posyandu" class="lg:col-span-8 bg-surface border border-border rounded-md overflow-hidden card-elevation relative min-h-[540px] flex flex-col">
+
+          <!-- Empty State Banner (hidden by default) -->
+          <div id="map-empty-banner" class="hidden bg-warning-subtle border-b border-border px-lg py-sm flex items-center gap-sm text-on-warning-subtle">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">info</span>
+            <span data-design-text-token="body" class="text-body">Belum ada data kasus pada periode terpilih.</span>
+          </div>
+
+          <!-- Error State Overlay (hidden by default) -->
+          <div id="map-error-overlay" class="hidden absolute inset-0 z-20 bg-surface flex flex-col items-center justify-center p-xl text-center space-y-md">
+            <div class="w-12 h-12 rounded-full bg-danger-subtle text-on-danger-subtle flex items-center justify-center">
+              <span class="material-symbols-outlined text-h1" aria-hidden="true">cloud_off</span>
+            </div>
+            <div class="space-y-xs max-w-md">
+              <h2 data-design-text-token="h2" class="font-h2 text-h2 text-text-primary">Gagal Memuat Lapisan Peta</h2>
+              <p data-design-text-token="body" class="text-body text-text-secondary">
+                Terjadi gangguan saat mengambil data spasial atau tile peta dari server.
+              </p>
+            </div>
+            <button id="reload-map-btn" type="button" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">refresh</span>
+              <span>Muat Ulang Peta</span>
+            </button>
+          </div>
+
+          <!-- Interactive SVG Map Canvas -->
+          <div class="relative flex-1 bg-background overflow-hidden">
+            <svg id="webgis-svg" viewBox="0 0 800 540" class="w-full h-full transition-transform duration-surface-enter" role="img" aria-label="Peta interaktif persebaran kasus stunting teragregasi per posyandu">
+              <defs>
+                <radialGradient id="heat-high" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#DC2626" stop-opacity="0.35"></stop>
+                  <stop offset="100%" stop-color="#DC2626" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="heat-med" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#B36205" stop-opacity="0.28"></stop>
+                  <stop offset="100%" stop-color="#B36205" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+
+              <!-- Base Map Roads & River -->
+              <rect width="800" height="540" fill="#F8FAFC"></rect>
+              <path d="M 0 360 Q 220 310, 420 350 T 800 280" fill="none" stroke="#DBEAFE" stroke-width="18"></path>
+              <path d="M 120 0 L 240 540" fill="none" stroke="#E2E8F0" stroke-width="4"></path>
+              <path d="M 0 210 L 800 245" fill="none" stroke="#E2E8F0" stroke-width="4"></path>
+              <path d="M 530 0 L 490 540" fill="none" stroke="#E2E8F0" stroke-width="3"></path>
+
+              <!-- Layer 1: Batas Administratif Wilayah -->
+              <g id="layer-boundaries">
+                <polygon points="70,50 320,40 310,270 60,260" fill="#FFFFFF" fill-opacity="0.55" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 4"></polygon>
+                <polygon points="320,40 610,55 590,290 310,270" fill="#FFFFFF" fill-opacity="0.45" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 4"></polygon>
+                <polygon points="60,260 310,270 340,490 85,480" fill="#FFFFFF" fill-opacity="0.45" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 4"></polygon>
+                <polygon points="310,270 590,290 730,480 340,490" fill="#FFFFFF" fill-opacity="0.55" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 4"></polygon>
+                <text x="95" y="78" fill="#475569" font-size="13" font-weight="600" font-family="Inter, sans-serif">Kec. Bojongsoang</text>
+                <text x="345" y="78" fill="#475569" font-size="13" font-weight="600" font-family="Inter, sans-serif">Kec. Dayeuhkolot</text>
+                <text x="95" y="458" fill="#475569" font-size="13" font-weight="600" font-family="Inter, sans-serif">Kec. Baleendah</text>
+                <text x="530" y="458" fill="#475569" font-size="13" font-weight="600" font-family="Inter, sans-serif">Kec. Ciparay</text>
+              </g>
+
+              <!-- Layer 2: Heatmap Intensitas Kasus -->
+              <g id="layer-heatmap">
+                <circle cx="195" cy="165" r="85" fill="url(#heat-high)"></circle>
+                <circle cx="445" cy="155" r="75" fill="url(#heat-med)"></circle>
+                <circle cx="245" cy="340" r="70" fill="url(#heat-med)"></circle>
+              </g>
+
+              <!-- Layer 3: Titik Agregat Posyandu -->
+              <g id="layer-markers">
+                <!-- Marker 1: Melati 01 (High) -->
+                <g class="posyandu-marker cursor-pointer" data-id="melati-01" tabindex="0" role="button" aria-label="Posyandu Melati 01, 42 kasus stunting">
+                  <circle cx="195" cy="165" r="20" fill="#DC2626" stroke="#FFFFFF" stroke-width="3"></circle>
+                  <text x="195" y="170" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Inter, sans-serif">42</text>
+                  <rect x="145" y="191" width="100" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <text x="195" y="205" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600" font-family="Inter, sans-serif">Melati 01</text>
+                </g>
+
+                <!-- Marker 2: Kenanga 04 (Medium) -->
+                <g class="posyandu-marker cursor-pointer" data-id="kenanga-04" tabindex="0" role="button" aria-label="Posyandu Kenanga 04, 28 kasus stunting">
+                  <circle cx="445" cy="155" r="18" fill="#B36205" stroke="#FFFFFF" stroke-width="3"></circle>
+                  <text x="445" y="160" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Inter, sans-serif">28</text>
+                  <rect x="392" y="179" width="106" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <text x="445" y="193" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600" font-family="Inter, sans-serif">Kenanga 04</text>
+                </g>
+
+                <!-- Marker 3: Anggrek 03 (Medium) -->
+                <g class="posyandu-marker cursor-pointer" data-id="anggrek-03" tabindex="0" role="button" aria-label="Posyandu Anggrek 03, 22 kasus stunting">
+                  <circle cx="245" cy="340" r="17" fill="#B36205" stroke="#FFFFFF" stroke-width="3"></circle>
+                  <text x="245" y="345" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Inter, sans-serif">22</text>
+                  <rect x="195" y="363" width="100" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <text x="245" y="377" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600" font-family="Inter, sans-serif">Anggrek 03</text>
+                </g>
+
+                <!-- Marker 4: Mawar 02 (Low) -->
+                <g class="posyandu-marker cursor-pointer" data-id="mawar-02" tabindex="0" role="button" aria-label="Posyandu Mawar 02, 12 kasus stunting">
+                  <circle cx="575" cy="365" r="16" fill="#12883E" stroke="#FFFFFF" stroke-width="3"></circle>
+                  <text x="575" y="370" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Inter, sans-serif">12</text>
+                  <rect x="528" y="387" width="94" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <text x="575" y="401" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="600" font-family="Inter, sans-serif">Mawar 02</text>
+                </g>
+              </g>
+
+              <!-- Layer 4: Penanda Anomali Koordinat (TC-US12-02) -->
+              <g id="layer-anomalies">
+                <g class="cursor-pointer" tabindex="0" role="button" aria-label="Anomali koordinat pada Posyandu Cempaka 05">
+                  <polygon points="645,140 661,168 629,168" fill="#FFFBEB" stroke="#B36205" stroke-width="2"></polygon>
+                  <text x="645" y="164" text-anchor="middle" fill="#B36205" font-size="12" font-weight="700" font-family="Inter, sans-serif">!</text>
+                  <rect x="582" y="174" width="126" height="20" rx="4" fill="#FFFBEB" stroke="#B36205"></rect>
+                  <text x="645" y="188" text-anchor="middle" fill="#B45309" font-size="10" font-weight="600" font-family="Inter, sans-serif">Anomali Koordinat (1)</text>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Zoom Controls -->
+            <div class="absolute top-md right-md flex flex-col bg-surface border border-border rounded-md overflow-hidden card-elevation">
+              <button id="map-zoom-in" type="button" aria-label="Perbesar peta" class="w-9 h-9 flex items-center justify-center text-text-primary hover:bg-surface-muted border-b border-border">
+                <span class="material-symbols-outlined text-h2" aria-hidden="true">add</span>
+              </button>
+              <button id="map-zoom-out" type="button" aria-label="Perkecil peta" class="w-9 h-9 flex items-center justify-center text-text-primary hover:bg-surface-muted border-b border-border">
+                <span class="material-symbols-outlined text-h2" aria-hidden="true">remove</span>
+              </button>
+              <button id="map-zoom-reset" type="button" aria-label="Atur ulang tampilan peta" class="w-9 h-9 flex items-center justify-center text-text-secondary hover:bg-surface-muted">
+                <span class="material-symbols-outlined text-h2" aria-hidden="true">my_location</span>
+              </button>
+            </div>
+
+            <!-- Scale & Privacy Attribution Bar -->
+            <div class="absolute bottom-md left-md right-md flex flex-wrap items-center justify-between gap-sm pointer-events-none">
+              <span class="px-sm py-xs rounded-md bg-surface border border-border text-caption text-text-secondary card-elevation pointer-events-auto">
+                SRID 4326 · Agregat Posyandu (Tanpa Identitas &amp; Koordinat Rumah Balita)
+              </span>
+              <span class="px-sm py-xs rounded-md bg-surface border border-border font-mono text-mono text-text-secondary card-elevation">
+                Skala 1 : 50.000
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: LAYER CONTROL + LEGEND + SELECTED AGGREGATE POPUP -->
+        <aside aria-label="Kontrol Lapisan, Legenda, dan Detail Agregat" class="lg:col-span-4 space-y-lg">
+
+          <!-- Layer Control -->
+          <section class="bg-surface border border-border rounded-md p-lg card-elevation">
+            <h2 data-design-text-token="h2" class="font-h2 text-h2 text-text-primary mb-xs">Kontrol Lapisan Peta</h2>
+            <p data-design-text-token="caption" class="text-caption text-text-secondary mb-md">
+              Aktifkan atau sembunyikan lapisan spasial pada peta
+            </p>
+            <div class="space-y-sm">
+              <label class="flex items-center justify-between gap-md p-sm rounded-md bg-background border border-border cursor-pointer">
+                <span class="flex items-center gap-sm text-body text-text-primary">
+                  <input id="toggle-boundaries" type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                  <span>Batas Administratif Wilayah</span>
+                </span>
+                <span class="material-symbols-outlined text-h3 text-text-secondary" aria-hidden="true">pentagon</span>
+              </label>
+              <label class="flex items-center justify-between gap-md p-sm rounded-md bg-background border border-border cursor-pointer">
+                <span class="flex items-center gap-sm text-body text-text-primary">
+                  <input id="toggle-markers" type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                  <span>Titik Agregat Posyandu</span>
+                </span>
+                <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">location_on</span>
+              </label>
+              <label class="flex items-center justify-between gap-md p-sm rounded-md bg-background border border-border cursor-pointer">
+                <span class="flex items-center gap-sm text-body text-text-primary">
+                  <input id="toggle-heatmap" type="checkbox" checked class="rounded border-border text-primary focus:ring-primary">
+                  <span>Heatmap Intensitas Kasus</span>
+                </span>
+                <span class="material-symbols-outlined text-h3 text-danger" aria-hidden="true">blur_on</span>
+              </label>
+              <label class="flex items-center justify-between gap-md p-sm rounded-md bg-background border border-border cursor-pointer">
+                <span class="flex items-center gap-sm text-body text-text-primary">
+                  <input id="toggle-anomalies" type="checkbox" checked class="rounded border-border text-warning focus:ring-warning">
+                  <span>Penanda Anomali Koordinat</span>
+                </span>
+                <span class="material-symbols-outlined text-h3 text-warning" aria-hidden="true">warning</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Selected Posyandu Aggregate Popup Card -->
+          <section class="bg-surface border border-border rounded-md p-lg card-elevation">
+            <div class="flex items-start justify-between gap-sm mb-sm">
+              <div>
+                <p data-design-text-token="label" class="font-label text-label text-primary uppercase">Detail Agregat Posyandu</p>
+                <h2 id="popup-title" data-design-text-token="h2" class="font-h2 text-h2 text-text-primary">Posyandu Melati 01</h2>
+                <p id="popup-area" data-design-text-token="caption" class="text-caption text-text-secondary">Desa Cipagalo, Kec. Bojongsoang</p>
+              </div>
+              <span id="popup-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle border border-border font-label text-label">
+                Prioritas Tinggi
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-sm my-md">
+              <div class="p-sm rounded-md bg-background border border-border text-center">
+                <p data-design-text-token="caption" class="text-caption text-text-secondary">Balita</p>
+                <p id="popup-total" class="font-h2 text-h2 text-text-primary tabular-nums">214</p>
+              </div>
+              <div class="p-sm rounded-md bg-background border border-border text-center">
+                <p data-design-text-token="caption" class="text-caption text-text-secondary">Stunting</p>
+                <p id="popup-stunting" class="font-h2 text-h2 text-on-danger-subtle tabular-nums">42</p>
+              </div>
+              <div class="p-sm rounded-md bg-background border border-border text-center">
+                <p data-design-text-token="caption" class="text-caption text-text-secondary">Prevalensi</p>
+                <p id="popup-prev" class="font-h2 text-h2 text-text-primary tabular-nums">19,6%</p>
+              </div>
+            </div>
+
+            <button type="button" class="w-full h-10 px-md rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center justify-center gap-xs transition-colors duration-state-change">
+              <span>Lihat Analisis Zona Prioritas</span>
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">arrow_forward</span>
+            </button>
+          </section>
+
+          <!-- Map Legend -->
+          <section class="bg-surface border border-border rounded-md p-lg card-elevation">
+            <h2 data-design-text-token="h2" class="font-h2 text-h2 text-text-primary mb-sm">Legenda Peta</h2>
+            <ul class="space-y-xs text-caption text-text-secondary">
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-sm"><span class="w-3 h-3 rounded-full bg-danger"></span>Prevalensi Tinggi (&gt; 18%)</span>
+                <span class="font-mono text-mono text-text-primary">HAZ &lt; -2</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-sm"><span class="w-3 h-3 rounded-full bg-warning"></span>Prevalensi Sedang (10%–18%)</span>
+                <span class="font-mono text-mono text-text-primary">HAZ &lt; -2</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-sm"><span class="w-3 h-3 rounded-full bg-success"></span>Prevalensi Rendah (&lt; 10%)</span>
+                <span class="font-mono text-mono text-text-primary">HAZ &lt; -2</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-sm"><span class="material-symbols-outlined text-h3 text-warning" aria-hidden="true">warning</span>Anomali Koordinat</span>
+                <span>Perlu Validasi</span>
+              </li>
+            </ul>
+          </section>
+
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Layer Toggles
+      const bindLayer = function (checkboxId, layerId) {
+        const cb = document.getElementById(checkboxId);
+        const layer = document.getElementById(layerId);
+        cb.addEventListener('change', function () {
+          layer.style.display = cb.checked ? 'inline' : 'none';
+        });
+      };
+      bindLayer('toggle-boundaries', 'layer-boundaries');
+      bindLayer('toggle-markers', 'layer-markers');
+      bindLayer('toggle-heatmap', 'layer-heatmap');
+      bindLayer('toggle-anomalies', 'layer-anomalies');
+
+      // Marker Selection -> Update Aggregate Popup Card
+      const posyanduData = {
+        'melati-01': {
+          title: 'Posyandu Melati 01',
+          area: 'Desa Cipagalo, Kec. Bojongsoang',
+          badge: 'Prioritas Tinggi',
+          badgeClass: 'bg-danger-subtle text-on-danger-subtle',
+          total: '214',
+          stunting: '42',
+          prev: '19,6%'
+        },
+        'kenanga-04': {
+          title: 'Posyandu Kenanga 04',
+          area: 'Desa Citeureup, Kec. Dayeuhkolot',
+          badge: 'Prioritas Sedang',
+          badgeClass: 'bg-warning-subtle text-on-warning-subtle',
+          total: '186',
+          stunting: '28',
+          prev: '15,1%'
+        },
+        'anggrek-03': {
+          title: 'Posyandu Anggrek 03',
+          area: 'Desa Lengkong, Kec. Bojongsoang',
+          badge: 'Prioritas Sedang',
+          badgeClass: 'bg-warning-subtle text-on-warning-subtle',
+          total: '162',
+          stunting: '22',
+          prev: '13,6%'
+        },
+        'mawar-02': {
+          title: 'Posyandu Mawar 02',
+          area: 'Kel. Baleendah, Kec. Baleendah',
+          badge: 'Prioritas Rendah',
+          badgeClass: 'bg-success-subtle text-on-success-subtle',
+          total: '148',
+          stunting: '12',
+          prev: '8,1%'
+        }
+      };
+
+      document.querySelectorAll('.posyandu-marker').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const d = posyanduData[el.dataset.id];
+          if (!d) return;
+          document.getElementById('popup-title').textContent = d.title;
+          document.getElementById('popup-area').textContent = d.area;
+          const badge = document.getElementById('popup-badge');
+          badge.textContent = d.badge;
+          badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-full border border-border font-label text-label ' + d.badgeClass;
+          document.getElementById('popup-total').textContent = d.total;
+          document.getElementById('popup-stunting').textContent = d.stunting;
+          document.getElementById('popup-prev').textContent = d.prev;
+        });
+      });
+
+      // Map Zoom
+      let zoom = 1;
+      const svg = document.getElementById('webgis-svg');
+      document.getElementById('map-zoom-in').addEventListener('click', function () {
+        zoom = Math.min(1.5, zoom + 0.15);
+        svg.style.transform = 'scale(' + zoom + ')';
+      });
+      document.getElementById('map-zoom-out').addEventListener('click', function () {
+        zoom = Math.max(1, zoom - 0.15);
+        svg.style.transform = 'scale(' + zoom + ')';
+      });
+      document.getElementById('map-zoom-reset').addEventListener('click', function () {
+        zoom = 1;
+        svg.style.transform = 'scale(1)';
+      });
+
+      // Map State Preview
+      const stateSelect = document.getElementById('map-state-select');
+      const emptyBanner = document.getElementById('map-empty-banner');
+      const errorOverlay = document.getElementById('map-error-overlay');
+      const markersLayer = document.getElementById('layer-markers');
+      const heatmapLayer = document.getElementById('layer-heatmap');
+
+      function applyMapState(state) {
+        emptyBanner.classList.add('hidden');
+        errorOverlay.classList.add('hidden');
+        markersLayer.style.display = document.getElementById('toggle-markers').checked ? 'inline' : 'none';
+        heatmapLayer.style.display = document.getElementById('toggle-heatmap').checked ? 'inline' : 'none';
+
+        if (state === 'empty') {
+          emptyBanner.classList.remove('hidden');
+          markersLayer.style.display = 'none';
+          heatmapLayer.style.display = 'none';
+        } else if (state === 'error') {
+          errorOverlay.classList.remove('hidden');
+        }
+      }
+
+      stateSelect.addEventListener('change', function () {
+        applyMapState(stateSelect.value);
+      });
+      document.getElementById('reload-map-btn').addEventListener('click', function () {
+        stateSelect.value = 'normal';
+        applyMapState('normal');
+      });
+      document.getElementById('filter-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+    })();
+  </script>
+
+
+</body></html>

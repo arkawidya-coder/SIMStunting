@@ -1,0 +1,529 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB-07: Analisis Zona Prioritas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0311c965c33f967f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-focus': '#2563EB',
+        'success': '#12883E',
+        'success-subtle': '#F0FDF4',
+        'on-success-subtle': '#15803D',
+        'warning': '#B36205',
+        'warning-subtle': '#FFFBEB',
+        'on-warning-subtle': '#B45309',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEF2F2',
+        'on-danger-subtle': '#B91C1C',
+        'info': '#027DBC',
+        'info-subtle': '#F0F9FF',
+        'on-info-subtle': '#0369A1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .card-elevation {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex antialiased">
+
+  <!-- LEFT SIDEBAR (240px) -->
+  <aside class="w-[240px] shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+    <div>
+      <div class="px-lg py-lg border-b border-border flex items-center gap-md">
+        <div class="w-9 h-9 rounded-md bg-primary-subtle border border-border flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">health_and_safety</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary leading-tight">
+            Sistem Pemantauan Stunting
+          </p>
+          <p data-design-text-token="caption" class="text-caption text-text-secondary truncate">
+            Dashboard Kesehatan Masyarakat
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Utama" class="p-md space-y-xs">
+        <a href="../web-02/DashboardRingkasan.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">dashboard</span>
+          <span>Dasbor Ringkasan</span>
+        </a>
+        <a href="../web-03/MonitoringStatusGizi.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">monitor_heart</span>
+          <span>Monitoring Status Gizi</span>
+        </a>
+        <a href="../web-06/PetaPersebaranStunting.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">map</span>
+          <span>Peta Persebaran Stunting</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-primary-subtle text-on-primary-subtle font-body-medium text-body-medium">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">radar</span>
+          <span>Analisis Zona Prioritas</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">soup_kitchen</span>
+          <span>Kandidat Dapur MBG</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">summarize</span>
+          <span>Rekapitulasi Wilayah</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-border">
+      <button type="button" class="w-full flex items-center gap-md px-md py-sm rounded-md text-on-danger-subtle hover:bg-danger-subtle font-body-medium text-body-medium transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- RIGHT SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="min-h-[72px] bg-surface border-b border-border px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-text-primary">Analisis Zona Prioritas</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-info-subtle text-on-info-subtle border border-border font-label text-label">
+            Data Ilustratif (Prototipe)
+          </span>
+        </div>
+        <p data-design-text-token="caption" class="text-caption text-text-secondary">
+          Analisis buffer spasial PostGIS (ST_Buffer / ST_DWithin pada geography SRID 4326) dan peringkat zona posyandu
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-primary">
+            <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">radar</span>
+            <span>Radius Snapshot: <strong class="tabular-nums">2.000 m</strong> (2 km)</span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-success-subtle border border-border text-caption text-on-success-subtle">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">sync</span>
+            <span>Data terakhir diperbarui: 27 Des 2026, 09:30 WIB</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-md pl-md border-l border-border">
+          <div class="text-right">
+            <p id="topbar-user-name" class="font-body-medium text-body-medium text-text-primary">dr. Ratna Sari, M.KM</p>
+            <select id="role-switcher" aria-label="Pratinjau Peran Pengguna" class="text-caption text-text-secondary bg-transparent border-0 p-0 pr-lg focus:ring-0 cursor-pointer">
+              <option value="dinkes" selected>Dinas Kesehatan Kabupaten (Kelola)</option>
+              <option value="kapus">Kepala Puskesmas (Read-Only)</option>
+            </select>
+          </div>
+          <div id="topbar-avatar" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label shrink-0">RS</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-xl space-y-lg flex flex-col">
+
+      <!-- Read-Only Banner for Kepala Puskesmas -->
+      <div id="readonly-banner" class="hidden bg-info-subtle border border-border rounded-md px-lg py-sm flex items-center gap-sm text-on-info-subtle">
+        <span class="material-symbols-outlined text-h3" aria-hidden="true">visibility</span>
+        <span class="text-body">Mode Pantau (Read-Only): Kepala Puskesmas hanya melihat zona wilayah kerja puskesmasnya tanpa hak ubah radius atau menjalankan ulang analisis.</span>
+      </div>
+
+      <!-- SPATIAL ANALYSIS FILTER & ACTION BAR -->
+      <section aria-label="Filter dan Kontrol Analisis Spasial" class="bg-surface border border-border rounded-md p-md card-elevation flex flex-wrap items-end justify-between gap-md">
+        <div class="flex flex-wrap items-end gap-md">
+          <div>
+            <label for="zone-wilayah" class="block font-label text-label text-text-primary mb-xs">Wilayah</label>
+            <select id="zone-wilayah" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="all">Semua Kecamatan (Kab. Bandung)</option>
+              <option value="bojongsoang">Kec. Bojongsoang</option>
+              <option value="dayeuhkolot">Kec. Dayeuhkolot</option>
+            </select>
+          </div>
+          <div>
+            <label for="zone-periode" class="block font-label text-label text-text-primary mb-xs">Periode Analisis</label>
+            <select id="zone-periode" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="2026-12">Desember 2026</option>
+              <option value="2026-11">November 2026</option>
+            </select>
+          </div>
+          <div class="px-md py-sm rounded-md bg-background border border-border text-caption text-text-secondary">
+            Radius awal: <strong class="text-text-primary">2.000 m</strong> (dapat dikalibrasi) · Penyebut: <strong class="text-text-primary">DISTINCT balita_id</strong> (Perlu Validasi)
+          </div>
+        </div>
+
+        <div id="dinkes-actions" class="flex flex-wrap items-center gap-sm">
+          <button type="button" class="h-10 px-md rounded-md bg-surface hover:bg-surface-muted text-text-primary border border-border font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">tune</span>
+            <span>Atur Radius Zona</span>
+          </button>
+          <button id="rerun-btn" type="button" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">play_arrow</span>
+            <span>Jalankan Ulang Analisis</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MAIN WORKSPACE: BUFFER MAP (7 cols) + ZONE DETAIL & RANKING TABLE (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg flex-1">
+
+        <!-- LEFT: POSTGIS SPATIAL BUFFER MAP -->
+        <section aria-label="Peta Poligon Buffer PostGIS" class="lg:col-span-7 bg-surface border border-border rounded-md overflow-hidden card-elevation flex flex-col min-h-[520px]">
+          <div class="px-lg py-md border-b border-border flex items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-h2 text-h2 text-text-primary">Peta Buffer Spasial Posyandu</h2>
+              <p class="text-caption text-text-secondary">Poligon ST_Buffer (2.000 m) pada SRID 4326 — bukan analisis clustering</p>
+            </div>
+            <span class="font-mono text-mono px-sm py-xs rounded-md bg-surface-muted border border-border text-text-secondary">
+              radius_m = 2000
+            </span>
+          </div>
+
+          <div class="relative flex-1 bg-background overflow-hidden">
+            <svg id="buffer-svg" viewBox="0 0 680 460" class="w-full h-full transition-transform duration-surface-enter" role="img" aria-label="Peta poligon buffer 2000 meter di sekitar titik posyandu">
+              <rect width="680" height="460" fill="#F8FAFC"></rect>
+              <path d="M 0 320 Q 200 280, 380 310 T 680 250" fill="none" stroke="#DBEAFE" stroke-width="14"></path>
+              <polygon points="50,35 320,30 310,230 45,220" fill="#FFFFFF" fill-opacity="0.6" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+              <polygon points="320,30 620,45 600,255 310,230" fill="#FFFFFF" fill-opacity="0.5" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+              <polygon points="45,220 310,230 340,425 65,415" fill="#FFFFFF" fill-opacity="0.5" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+              <polygon points="310,230 600,255 645,425 340,425" fill="#FFFFFF" fill-opacity="0.6" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+
+              <!-- Buffer 1: Melati 01 (Selected, High) -->
+              <g class="zone-node cursor-pointer" data-zone="melati-01" tabindex="0" role="button" aria-label="Zona Posyandu Melati 01, 42 kasus">
+                <circle cx="175" cy="135" r="78" fill="#DC2626" fill-opacity="0.14" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 3"></circle>
+                <circle cx="175" cy="135" r="16" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <text x="175" y="140" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">#1</text>
+                <rect x="122" y="156" width="106" height="20" rx="4" fill="#FFFFFF" stroke="#DC2626"></rect>
+                <text x="175" y="170" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Melati 01 (42)</text>
+              </g>
+
+              <!-- Buffer 2: Kenanga 04 (Medium) -->
+              <g class="zone-node cursor-pointer" data-zone="kenanga-04" tabindex="0" role="button" aria-label="Zona Posyandu Kenanga 04, 28 kasus">
+                <circle cx="445" cy="135" r="78" fill="#B36205" fill-opacity="0.12" stroke="#B36205" stroke-width="1.5" stroke-dasharray="6 3"></circle>
+                <circle cx="445" cy="135" r="15" fill="#B36205" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <text x="445" y="140" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">#2</text>
+                <rect x="388" y="156" width="114" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                <text x="445" y="170" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Kenanga 04 (28)</text>
+              </g>
+
+              <!-- Buffer 3: Mawar 02 (Low) -->
+              <g class="zone-node cursor-pointer" data-zone="mawar-02" tabindex="0" role="button" aria-label="Zona Posyandu Mawar 02, 12 kasus">
+                <circle cx="220" cy="315" r="78" fill="#12883E" fill-opacity="0.10" stroke="#12883E" stroke-width="1.5" stroke-dasharray="6 3"></circle>
+                <circle cx="220" cy="315" r="14" fill="#12883E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <text x="220" y="320" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">#3</text>
+                <rect x="172" y="335" width="96" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                <text x="220" y="349" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Mawar 02 (12)</text>
+              </g>
+
+              <!-- Buffer 4: Cempaka 05 (0 cases, TC-US13-03) -->
+              <g class="zone-node cursor-pointer" data-zone="cempaka-05" tabindex="0" role="button" aria-label="Zona Posyandu Cempaka 05, 0 kasus">
+                <circle cx="515" cy="325" r="78" fill="#64748B" fill-opacity="0.08" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 3"></circle>
+                <circle cx="515" cy="325" r="14" fill="#64748B" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <text x="515" y="330" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">#4</text>
+                <rect x="460" y="345" width="110" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                <text x="515" y="359" text-anchor="middle" fill="#475569" font-size="10" font-weight="600" font-family="Inter, sans-serif">Cempaka 05 (0)</text>
+              </g>
+            </svg>
+
+            <!-- Zoom Controls -->
+            <div class="absolute top-md right-md flex flex-col bg-surface border border-border rounded-md overflow-hidden card-elevation">
+              <button id="zoom-in" type="button" aria-label="Perbesar peta" class="w-9 h-9 flex items-center justify-center text-text-primary hover:bg-surface-muted border-b border-border">
+                <span class="material-symbols-outlined text-h2" aria-hidden="true">add</span>
+              </button>
+              <button id="zoom-out" type="button" aria-label="Perkecil peta" class="w-9 h-9 flex items-center justify-center text-text-primary hover:bg-surface-muted border-b border-border">
+                <span class="material-symbols-outlined text-h2" aria-hidden="true">remove</span>
+              </button>
+              <button id="zoom-reset" type="button" aria-label="Atur ulang tampilan peta" class="w-9 h-9 flex items-center justify-center text-text-secondary hover:bg-surface-muted">
+                <span class="material-symbols-outlined text-h2" aria-hidden="true">my_location</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="px-lg py-sm border-t border-border flex flex-wrap items-center justify-between gap-sm text-caption text-text-secondary">
+            <div class="flex flex-wrap items-center gap-md">
+              <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span>Prioritas Tinggi</span>
+              <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span>Prioritas Sedang</span>
+              <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Prioritas Rendah</span>
+              <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-text-muted"></span>0 Kasus</span>
+            </div>
+            <span>Buffer: 2.000 m</span>
+          </div>
+        </section>
+
+        <!-- RIGHT: ZONE DETAIL PANEL + PRIORITY RANKING TABLE -->
+        <aside class="lg:col-span-5 space-y-lg">
+
+          <!-- Zone Detail Panel -->
+          <section class="bg-surface border border-border rounded-md p-lg card-elevation space-y-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <p class="font-label text-label text-primary uppercase">Detail Zona Terpilih</p>
+                <h2 id="detail-title" class="font-h2 text-h2 text-text-primary">Posyandu Melati 01</h2>
+                <p id="detail-area" class="text-caption text-text-secondary">Desa Cipagalo, Kec. Bojongsoang</p>
+              </div>
+              <span id="detail-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle border border-border font-label text-label">
+                Prioritas Tinggi
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-sm">
+              <div class="p-sm rounded-md bg-background border border-border">
+                <p class="text-caption text-text-secondary">Kasus Stunting Unik</p>
+                <p id="detail-cases" class="font-h2 text-h2 text-text-primary tabular-nums">42 balita</p>
+              </div>
+              <div class="p-sm rounded-md bg-background border border-border">
+                <p class="text-caption text-text-secondary">Snapshot Radius</p>
+                <p class="font-h2 text-h2 text-text-primary tabular-nums">2.000 m</p>
+              </div>
+            </div>
+
+            <p id="detail-note" class="text-caption text-text-secondary">
+              Kategori prioritas merupakan klasifikasi analisis terkonfigurasi, bukan diagnosis medis.
+            </p>
+
+            <button id="btn-mbg" type="button" class="w-full h-10 px-md rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center justify-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">soup_kitchen</span>
+              <span>Lihat Kandidat Dapur MBG</span>
+            </button>
+          </section>
+
+          <!-- Priority Ranking Table -->
+          <section class="bg-surface border border-border rounded-md p-lg card-elevation">
+            <h2 class="font-h2 text-h2 text-text-primary mb-xs">Peringkat Zona Prioritas</h2>
+            <p class="text-caption text-text-secondary mb-md">Klik baris untuk menyorot zona pada peta</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border text-label font-label text-text-secondary">
+                    <th class="py-xs pr-sm">#</th>
+                    <th class="py-xs px-sm">Posyandu</th>
+                    <th class="py-xs px-sm text-right">Kasus</th>
+                    <th class="py-xs pl-sm">Prioritas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border text-caption">
+                  <tr class="zone-row bg-primary-subtle cursor-pointer" data-zone="melati-01">
+                    <td class="py-sm pr-sm font-mono font-bold text-text-primary">1</td>
+                    <td class="py-sm px-sm font-body-medium text-text-primary">Melati 01</td>
+                    <td class="py-sm px-sm text-right tabular-nums font-body-medium text-text-primary">42</td>
+                    <td class="py-sm pl-sm"><span class="px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle font-label">Tinggi</span></td>
+                  </tr>
+                  <tr class="zone-row hover:bg-surface-muted cursor-pointer" data-zone="kenanga-04">
+                    <td class="py-sm pr-sm font-mono text-text-secondary">2</td>
+                    <td class="py-sm px-sm font-body-medium text-text-primary">Kenanga 04</td>
+                    <td class="py-sm px-sm text-right tabular-nums font-body-medium text-text-primary">28</td>
+                    <td class="py-sm pl-sm"><span class="px-sm py-xs rounded-full bg-warning-subtle text-on-warning-subtle font-label">Sedang</span></td>
+                  </tr>
+                  <tr class="zone-row hover:bg-surface-muted cursor-pointer" data-zone="mawar-02">
+                    <td class="py-sm pr-sm font-mono text-text-secondary">3</td>
+                    <td class="py-sm px-sm font-body-medium text-text-primary">Mawar 02</td>
+                    <td class="py-sm px-sm text-right tabular-nums font-body-medium text-text-primary">12</td>
+                    <td class="py-sm pl-sm"><span class="px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label">Rendah</span></td>
+                  </tr>
+                  <tr class="zone-row hover:bg-surface-muted cursor-pointer" data-zone="cempaka-05">
+                    <td class="py-sm pr-sm font-mono text-text-secondary">4</td>
+                    <td class="py-sm px-sm font-body-medium text-text-primary">Cempaka 05</td>
+                    <td class="py-sm px-sm text-right tabular-nums text-text-muted">0</td>
+                    <td class="py-sm pl-sm"><span class="text-text-muted">0 kasus</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const zoneData = {
+        'melati-01': {
+          title: 'Posyandu Melati 01',
+          area: 'Desa Cipagalo, Kec. Bojongsoang',
+          badge: 'Prioritas Tinggi',
+          badgeClass: 'bg-danger-subtle text-on-danger-subtle',
+          cases: '42 balita',
+          note: 'Kategori prioritas merupakan klasifikasi analisis terkonfigurasi, bukan diagnosis medis.'
+        },
+        'kenanga-04': {
+          title: 'Posyandu Kenanga 04',
+          area: 'Desa Citeureup, Kec. Dayeuhkolot',
+          badge: 'Prioritas Sedang',
+          badgeClass: 'bg-warning-subtle text-on-warning-subtle',
+          cases: '28 balita',
+          note: 'Kategori prioritas merupakan klasifikasi analisis terkonfigurasi, bukan diagnosis medis.'
+        },
+        'mawar-02': {
+          title: 'Posyandu Mawar 02',
+          area: 'Kel. Baleendah, Kec. Baleendah',
+          badge: 'Prioritas Rendah',
+          badgeClass: 'bg-success-subtle text-on-success-subtle',
+          cases: '12 balita',
+          note: 'Kategori prioritas merupakan klasifikasi analisis terkonfigurasi, bukan diagnosis medis.'
+        },
+        'cempaka-05': {
+          title: 'Posyandu Cempaka 05',
+          area: 'Desa Lengkong, Kec. Bojongsoang',
+          badge: 'Zona 0 Kasus',
+          badgeClass: 'bg-surface-muted text-text-secondary',
+          cases: '0 balita',
+          note: 'Tidak ditemukan kasus stunting pada zona ini pada periode terpilih.'
+        }
+      };
+
+      function selectZone(id) {
+        const d = zoneData[id];
+        if (!d) return;
+        document.getElementById('detail-title').textContent = d.title;
+        document.getElementById('detail-area').textContent = d.area;
+        const badge = document.getElementById('detail-badge');
+        badge.textContent = d.badge;
+        badge.className = 'inline-flex items-center px-sm py-xs rounded-full border border-border font-label text-label ' + d.badgeClass;
+        document.getElementById('detail-cases').textContent = d.cases;
+        document.getElementById('detail-note').textContent = d.note;
+
+        document.querySelectorAll('.zone-row').forEach(function (row) {
+          row.classList.toggle('bg-primary-subtle', row.dataset.zone === id);
+        });
+      }
+
+      document.querySelectorAll('.zone-node, .zone-row').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectZone(el.dataset.zone);
+        });
+      });
+
+      // Role Switcher
+      const roleSwitcher = document.getElementById('role-switcher');
+      const readonlyBanner = document.getElementById('readonly-banner');
+      const dinkesActions = document.getElementById('dinkes-actions');
+      const btnMbg = document.getElementById('btn-mbg');
+      const userName = document.getElementById('topbar-user-name');
+      const avatar = document.getElementById('topbar-avatar');
+
+      roleSwitcher.addEventListener('change', function () {
+        const isDinkes = roleSwitcher.value === 'dinkes';
+        userName.textContent = isDinkes ? 'dr. Ratna Sari, M.KM' : 'dr. Hendra Wijaya';
+        avatar.textContent = isDinkes ? 'RS' : 'HW';
+        readonlyBanner.classList.toggle('hidden', isDinkes);
+        dinkesActions.classList.toggle('hidden', !isDinkes);
+        btnMbg.classList.toggle('hidden', !isDinkes);
+      });
+
+      // Zoom
+      let zoom = 1;
+      const svg = document.getElementById('buffer-svg');
+      document.getElementById('zoom-in').addEventListener('click', function () {
+        zoom = Math.min(1.5, zoom + 0.15);
+        svg.style.transform = 'scale(' + zoom + ')';
+      });
+      document.getElementById('zoom-out').addEventListener('click', function () {
+        zoom = Math.max(1, zoom - 0.15);
+        svg.style.transform = 'scale(' + zoom + ')';
+      });
+      document.getElementById('zoom-reset').addEventListener('click', function () {
+        zoom = 1;
+        svg.style.transform = 'scale(1)';
+      });
+    })();
+  </script>
+
+
+</body></html>

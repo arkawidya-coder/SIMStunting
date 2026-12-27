@@ -1,0 +1,716 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB-10: Manajemen Pengguna</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0311c965c33f967f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-focus': '#2563EB',
+        'success': '#12883E',
+        'success-subtle': '#F0FDF4',
+        'on-success-subtle': '#15803D',
+        'warning': '#B36205',
+        'warning-subtle': '#FFFBEB',
+        'on-warning-subtle': '#B45309',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEF2F2',
+        'on-danger-subtle': '#B91C1C',
+        'info': '#027DBC',
+        'info-subtle': '#F0F9FF',
+        'on-info-subtle': '#0369A1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .card-elevation {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex antialiased">
+
+  <!-- LEFT SIDEBAR (240px - Administrator Sistem) -->
+  <aside class="w-[240px] shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+    <div>
+      <div class="px-lg py-lg border-b border-border flex items-center gap-md">
+        <div class="w-9 h-9 rounded-md bg-primary-subtle border border-border flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary leading-tight">
+            Sistem Pemantauan Stunting
+          </p>
+          <p data-design-text-token="caption" class="text-caption text-text-secondary truncate">
+            Panel Administrator Sistem
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Administrator" class="p-md space-y-xs">
+        <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-primary-subtle text-on-primary-subtle font-body-medium text-body-medium">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">manage_accounts</span>
+          <span>Manajemen Pengguna</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">account_tree</span>
+          <span>Master Wilayah &amp; Posyandu</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">radar</span>
+          <span>Pengaturan Radius Zona</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">history</span>
+          <span>Audit Aktivitas</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-border">
+      <button type="button" class="w-full flex items-center gap-md px-md py-sm rounded-md text-on-danger-subtle hover:bg-danger-subtle font-body-medium text-body-medium transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- RIGHT SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="min-h-[72px] bg-surface border-b border-border px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-text-primary">Manajemen Pengguna</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-info-subtle text-on-info-subtle border border-border font-label text-label">
+            Data Ilustratif (Prototipe)
+          </span>
+        </div>
+        <p data-design-text-token="caption" class="text-caption text-text-secondary">
+          Pengelolaan akun, penugasan 5 peran baku, pemetaan wilayah_scope, dan pencabutan token Laravel Sanctum
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-primary">
+            <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">verified_user</span>
+            <span>Audit Otomatis: <strong>audit_logs</strong></span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-success-subtle border border-border text-caption text-on-success-subtle">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">shield</span>
+            <span>5 Peran Baku Aktif</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-md pl-md border-l border-border">
+          <div class="text-right">
+            <p id="topbar-user-name" class="font-body-medium text-body-medium text-text-primary">Agus Prasetyo, S.Kom</p>
+            <select id="role-switcher" aria-label="Pratinjau Peran Pengguna" class="text-caption text-text-secondary bg-transparent border-0 p-0 pr-lg focus:ring-0 cursor-pointer">
+              <option value="admin" selected>Administrator Sistem</option>
+              <option value="non-admin">Non-Admin (Ditolak 403)</option>
+            </select>
+          </div>
+          <div id="topbar-avatar" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label shrink-0">AP</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-xl space-y-lg flex flex-col">
+
+      <!-- 403 PERMISSION BLOCKED VIEW (TC-US15-02) -->
+      <section id="permission-blocked" hidden class="bg-surface border border-border rounded-md p-xl card-elevation flex flex-col items-center justify-center text-center min-h-[420px] space-y-md">
+        <div class="w-12 h-12 rounded-full bg-danger-subtle text-on-danger-subtle flex items-center justify-center">
+          <span class="material-symbols-outlined text-h1" aria-hidden="true">lock</span>
+        </div>
+        <div class="space-y-xs max-w-prose">
+          <h2 class="font-h2 text-h2 text-text-primary">Akses Ditolak (HTTP 403)</h2>
+          <p class="text-body text-text-secondary">
+            Modul Manajemen Pengguna hanya dapat diakses oleh peran <strong>Administrator Sistem</strong>. Peran klinis maupun pimpinan wilayah tidak memiliki hak akses administrasi akun.
+          </p>
+        </div>
+        <a href="../web-02/DashboardRingkasan.html" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h3" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Dasbor Ringkasan</span>
+        </a>
+      </section>
+
+      <!-- ADMIN MAIN WORKSPACE -->
+      <div id="admin-workspace" class="space-y-lg flex-1 flex flex-col">
+
+        <!-- TOAST NOTIFICATION (Hidden by default) -->
+        <div id="toast-banner" hidden role="status" class="bg-success-subtle border border-border rounded-md px-lg py-sm flex items-center justify-between gap-sm text-on-success-subtle">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">check_circle</span>
+            <span id="toast-message" class="text-body">Perubahan akun berhasil disimpan dan tercatat di audit_logs.</span>
+          </div>
+          <button id="close-toast" type="button" class="font-label text-label hover:underline">Tutup</button>
+        </div>
+
+        <!-- KPI STRIP (4 Cards) -->
+        <section aria-label="Ringkasan Akun Pengguna" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+          <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+            <p class="text-caption text-text-secondary">Total Akun Terdaftar</p>
+            <p class="font-display text-display text-text-primary tabular-nums">24</p>
+            <p class="text-caption text-text-secondary">Tersebar di 5 peran baku</p>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+            <p class="text-caption text-text-secondary">Akun Aktif</p>
+            <p class="font-display text-display text-on-success-subtle tabular-nums">22</p>
+            <p class="text-caption text-text-secondary">Memiliki wilayah_scope valid</p>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+            <p class="text-caption text-text-secondary">Akun Nonaktif</p>
+            <p class="font-display text-display text-text-secondary tabular-nums">2</p>
+            <p class="text-caption text-text-secondary">Token Sanctum otomatis dicabut</p>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md p-lg card-elevation space-y-xs">
+            <p class="text-caption text-text-secondary">Perubahan Hari Ini</p>
+            <p class="font-display text-display text-primary tabular-nums">3</p>
+            <p class="text-caption text-text-secondary">Tercatat di audit_logs</p>
+          </article>
+        </section>
+
+        <!-- SEARCH, FILTER & PRIMARY ACTION BAR -->
+        <section aria-label="Filter dan Tambah Pengguna" class="bg-surface border border-border rounded-md p-md card-elevation flex flex-wrap items-end justify-between gap-md">
+          <div class="flex flex-wrap items-end gap-md flex-1 min-w-[280px]">
+            <div class="flex-1 min-w-[220px] max-w-xs">
+              <label for="search-user" class="block font-label text-label text-text-primary mb-xs">Cari Pengguna</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-h3 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="search-user" type="search" placeholder="Nama atau email/username..." class="w-full h-10 pl-10 pr-md rounded-md bg-surface border border-border text-body text-text-primary placeholder:text-text-muted focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              </div>
+            </div>
+
+            <div>
+              <label for="filter-role" class="block font-label text-label text-text-primary mb-xs">Peran Baku</label>
+              <select id="filter-role" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+                <option value="all" selected>Semua Peran (5)</option>
+                <option value="Kader Posyandu">Kader Posyandu</option>
+                <option value="Bidan/Koordinator">Bidan/Koordinator</option>
+                <option value="Kepala Puskesmas">Kepala Puskesmas</option>
+                <option value="Dinas Kesehatan Kabupaten">Dinas Kesehatan Kabupaten</option>
+                <option value="Administrator Sistem">Administrator Sistem</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filter-status" class="block font-label text-label text-text-primary mb-xs">Status</label>
+              <select id="filter-status" class="h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+                <option value="all" selected>Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="toggle-empty-btn" type="button" class="h-10 px-md rounded-md bg-surface hover:bg-surface-muted text-text-secondary border border-border font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">filter_alt_off</span>
+              <span id="toggle-empty-label">Simulasi Kosong</span>
+            </button>
+
+            <button id="add-user-btn" type="button" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">person_add</span>
+              <span>Tambah Pengguna</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- EMPTY STATE -->
+        <section id="empty-state" hidden class="bg-surface border border-border rounded-md p-xl card-elevation flex flex-col items-center justify-center text-center min-h-[340px] space-y-md">
+          <div class="w-12 h-12 rounded-full bg-surface-muted text-text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-h1" aria-hidden="true">person_search</span>
+          </div>
+          <div class="space-y-xs max-w-prose">
+            <h2 class="font-h2 text-h2 text-text-primary">Tidak ada pengguna yang cocok dengan pencarian</h2>
+            <p class="text-body text-text-secondary">
+              Ubah kata kunci pencarian atau atur ulang filter peran dan status akun.
+            </p>
+          </div>
+          <button id="reset-filter-btn" type="button" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">refresh</span>
+            <span>Atur Ulang Filter</span>
+          </button>
+        </section>
+
+        <!-- USERS TABLE -->
+        <section id="users-table-section" aria-label="Daftar Pengguna Sistem" class="bg-surface border border-border rounded-md overflow-hidden card-elevation flex flex-col">
+          <div class="px-lg py-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-h2 text-h2 text-text-primary">Daftar Akun Pengguna</h2>
+              <p class="text-caption text-text-secondary">Penonaktifan akun otomatis mencabut seluruh token Laravel Sanctum aktif</p>
+            </div>
+            <span id="row-count-badge" class="px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-secondary tabular-nums">
+              Menampilkan 6 akun
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-muted border-b border-border text-label font-label text-text-secondary">
+                  <th scope="col" class="px-lg py-md">Nama &amp; Email/Username</th>
+                  <th scope="col" class="px-md py-md">Peran Baku</th>
+                  <th scope="col" class="px-md py-md">Cakupan Wilayah (wilayah_scope)</th>
+                  <th scope="col" class="px-md py-md">Status</th>
+                  <th scope="col" class="px-md py-md">Login Terakhir</th>
+                  <th scope="col" class="px-lg py-md text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody" class="divide-y divide-border text-body">
+                <tr data-role="Kader Posyandu" data-status="Aktif" class="user-row hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md">
+                    <p class="font-body-medium text-text-primary">Siti Aminah</p>
+                    <p class="font-mono text-mono text-text-secondary">siti.aminah@posyandu.id</p>
+                  </td>
+                  <td class="px-md py-md">
+                    <span class="px-sm py-xs rounded-full bg-primary-subtle text-on-primary-subtle font-label text-label">Kader Posyandu</span>
+                  </td>
+                  <td class="px-md py-md text-text-secondary">Posyandu Melati 01 (Desa Cipagalo)</td>
+                  <td class="px-md py-md">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label">Aktif</span>
+                  </td>
+                  <td class="px-md py-md text-caption text-text-secondary tabular-nums">27 Des 2026, 08:15</td>
+                  <td class="px-lg py-md text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="edit-user-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-surface-muted text-text-primary font-label text-label">Ubah</button>
+                      <button type="button" class="deactivate-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-danger-subtle text-on-danger-subtle font-label text-label">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-role="Bidan/Koordinator" data-status="Aktif" class="user-row hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md">
+                    <p class="font-body-medium text-text-primary">Bd. Rina Marlina, S.Tr.Keb</p>
+                    <p class="font-mono text-mono text-text-secondary">rina.marlina@puskesmas.id</p>
+                  </td>
+                  <td class="px-md py-md">
+                    <span class="px-sm py-xs rounded-full bg-info-subtle text-on-info-subtle font-label text-label">Bidan/Koordinator</span>
+                  </td>
+                  <td class="px-md py-md text-text-secondary">Desa Cipagalo &amp; Lengkong (4 Posyandu)</td>
+                  <td class="px-md py-md">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label">Aktif</span>
+                  </td>
+                  <td class="px-md py-md text-caption text-text-secondary tabular-nums">27 Des 2026, 09:05</td>
+                  <td class="px-lg py-md text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="edit-user-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-surface-muted text-text-primary font-label text-label">Ubah</button>
+                      <button type="button" class="deactivate-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-danger-subtle text-on-danger-subtle font-label text-label">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-role="Kepala Puskesmas" data-status="Aktif" class="user-row hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md">
+                    <p class="font-body-medium text-text-primary">dr. Hendra Wijaya</p>
+                    <p class="font-mono text-mono text-text-secondary">hendra.wijaya@puskesmas.id</p>
+                  </td>
+                  <td class="px-md py-md">
+                    <span class="px-sm py-xs rounded-full bg-warning-subtle text-on-warning-subtle font-label text-label">Kepala Puskesmas</span>
+                  </td>
+                  <td class="px-md py-md text-text-secondary">Puskesmas Bojongsoang (Kec. Bojongsoang)</td>
+                  <td class="px-md py-md">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label">Aktif</span>
+                  </td>
+                  <td class="px-md py-md text-caption text-text-secondary tabular-nums">26 Des 2026, 16:40</td>
+                  <td class="px-lg py-md text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="edit-user-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-surface-muted text-text-primary font-label text-label">Ubah</button>
+                      <button type="button" class="deactivate-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-danger-subtle text-on-danger-subtle font-label text-label">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-role="Dinas Kesehatan Kabupaten" data-status="Aktif" class="user-row hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md">
+                    <p class="font-body-medium text-text-primary">dr. Ratna Sari, M.KM</p>
+                    <p class="font-mono text-mono text-text-secondary">ratna.sari@dinkes.bandungkab.go.id</p>
+                  </td>
+                  <td class="px-md py-md">
+                    <span class="px-sm py-xs rounded-full bg-primary-subtle text-on-primary-subtle font-label text-label">Dinas Kesehatan Kabupaten</span>
+                  </td>
+                  <td class="px-md py-md text-text-secondary">Kabupaten Bandung (Semua Kecamatan)</td>
+                  <td class="px-md py-md">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label">Aktif</span>
+                  </td>
+                  <td class="px-md py-md text-caption text-text-secondary tabular-nums">27 Des 2026, 09:28</td>
+                  <td class="px-lg py-md text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="edit-user-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-surface-muted text-text-primary font-label text-label">Ubah</button>
+                      <button type="button" class="deactivate-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-danger-subtle text-on-danger-subtle font-label text-label">Nonaktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-role="Administrator Sistem" data-status="Aktif" class="user-row hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md">
+                    <p class="font-body-medium text-text-primary">Agus Prasetyo, S.Kom</p>
+                    <p class="font-mono text-mono text-text-secondary">agus.prasetyo@dinkes.bandungkab.go.id</p>
+                  </td>
+                  <td class="px-md py-md">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-text-primary border border-border font-label text-label">Administrator Sistem</span>
+                  </td>
+                  <td class="px-md py-md text-text-secondary">Sistem &amp; Master Wilayah (Non-Klinis)</td>
+                  <td class="px-md py-md">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label">Aktif</span>
+                  </td>
+                  <td class="px-md py-md text-caption text-text-secondary tabular-nums">27 Des 2026, 09:30</td>
+                  <td class="px-lg py-md text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="edit-user-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-surface-muted text-text-primary font-label text-label">Ubah</button>
+                      <span class="px-sm text-caption text-text-muted">Sesi Aktif</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-role="Kader Posyandu" data-status="Nonaktif" class="user-row hover:bg-background transition-colors duration-state-change">
+                  <td class="px-lg py-md">
+                    <p class="font-body-medium text-text-secondary">Dewi Lestari</p>
+                    <p class="font-mono text-mono text-text-muted">dewi.lestari@posyandu.id</p>
+                  </td>
+                  <td class="px-md py-md">
+                    <span class="px-sm py-xs rounded-full bg-surface-muted text-text-secondary font-label text-label">Kader Posyandu</span>
+                  </td>
+                  <td class="px-md py-md text-text-muted">Posyandu Mawar 02 (Desa Citeureup)</td>
+                  <td class="px-md py-md">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-danger-subtle text-on-danger-subtle font-label text-label">Nonaktif</span>
+                  </td>
+                  <td class="px-md py-md text-caption text-text-muted tabular-nums">12 Nov 2026, 11:20</td>
+                  <td class="px-lg py-md text-right">
+                    <div class="inline-flex items-center gap-xs">
+                      <button type="button" class="edit-user-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-surface-muted text-text-primary font-label text-label">Ubah</button>
+                      <button type="button" class="activate-btn h-8 px-sm rounded-md border border-border bg-surface hover:bg-success-subtle text-on-success-subtle font-label text-label">Aktifkan</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL TAMBAH / UBAH PENGGUNA -->
+  <div id="user-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-lg">
+    <div class="bg-surface border border-border rounded-lg w-full max-w-lg card-elevation overflow-hidden">
+      <div class="px-lg py-md border-b border-border flex items-center justify-between">
+        <h2 id="modal-title" class="font-h2 text-h2 text-text-primary">Tambah Akun Pengguna</h2>
+        <button id="close-modal-btn" type="button" aria-label="Tutup modal" class="w-8 h-8 rounded-md flex items-center justify-center text-text-secondary hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="user-form" class="p-lg space-y-md">
+        <div>
+          <label for="form-name" class="block font-label text-label text-text-primary mb-xs">Nama Lengkap</label>
+          <input id="form-name" type="text" required placeholder="Contoh: Nani Suryani" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+        </div>
+
+        <div>
+          <label for="form-email" class="block font-label text-label text-text-primary mb-xs">Email / Username (Unik)</label>
+          <input id="form-email" type="email" required placeholder="nani.suryani@posyandu.id" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div>
+            <label for="form-role" class="block font-label text-label text-text-primary mb-xs">Peran Baku</label>
+            <select id="form-role" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="Kader Posyandu">Kader Posyandu</option>
+              <option value="Bidan/Koordinator">Bidan/Koordinator</option>
+              <option value="Kepala Puskesmas">Kepala Puskesmas</option>
+              <option value="Dinas Kesehatan Kabupaten">Dinas Kesehatan Kabupaten</option>
+              <option value="Administrator Sistem">Administrator Sistem</option>
+            </select>
+          </div>
+          <div>
+            <label for="form-scope" class="block font-label text-label text-text-primary mb-xs">Cakupan Wilayah (wilayah_scope)</label>
+            <select id="form-scope" class="w-full h-10 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+              <option value="Posyandu Melati 01">Posyandu Melati 01</option>
+              <option value="Desa Cipagalo">Desa Cipagalo</option>
+              <option value="Puskesmas Bojongsoang">Puskesmas Bojongsoang</option>
+              <option value="Kabupaten Bandung">Kabupaten Bandung</option>
+              <option value="Sistem (Non-Klinis)">Sistem (Non-Klinis)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-sm rounded-md bg-info-subtle border border-border text-caption text-on-info-subtle">
+          Setiap pembuatan atau perubahan peran/wilayah otomatis tercatat dalam <span class="font-mono text-mono">audit_logs</span>.
+        </div>
+
+        <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+          <button id="cancel-modal-btn" type="button" class="h-10 px-md rounded-md bg-surface hover:bg-surface-muted text-text-primary border border-border font-body-medium text-body-medium">Batal</button>
+          <button type="submit" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium">Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG NONAKTIFKAN AKUN -->
+  <div id="confirm-dialog" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 bg-text-primary/40 flex items-center justify-center p-lg">
+    <div class="bg-surface border border-border rounded-lg w-full max-w-md card-elevation p-lg space-y-md">
+      <div class="flex items-start gap-md">
+        <div class="w-10 h-10 rounded-full bg-danger-subtle text-on-danger-subtle flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">person_off</span>
+        </div>
+        <div class="space-y-xs">
+          <h2 id="confirm-title" class="font-h2 text-h2 text-text-primary">Nonaktifkan Akun Pengguna?</h2>
+          <p class="text-body text-text-secondary">
+            Menonaktifkan akun ini akan <strong>otomatis mencabut seluruh token Laravel Sanctum</strong> aktif dan mencatat aksi ke <span class="font-mono text-mono">audit_logs</span>.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-sm pt-sm border-t border-border">
+        <button id="cancel-confirm-btn" type="button" class="h-10 px-md rounded-md bg-surface hover:bg-surface-muted text-text-primary border border-border font-body-medium text-body-medium">Batal</button>
+        <button id="confirm-deactivate-btn" type="button" class="h-10 px-lg rounded-md bg-danger hover:bg-on-danger-subtle text-on-primary font-body-medium text-body-medium">Ya, Nonaktifkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const roleSwitcher = document.getElementById('role-switcher');
+      const adminWorkspace = document.getElementById('admin-workspace');
+      const permissionBlocked = document.getElementById('permission-blocked');
+      const topbarName = document.getElementById('topbar-user-name');
+      const topbarAvatar = document.getElementById('topbar-avatar');
+
+      const searchInput = document.getElementById('search-user');
+      const filterRole = document.getElementById('filter-role');
+      const filterStatus = document.getElementById('filter-status');
+      const rows = document.querySelectorAll('.user-row');
+      const rowCountBadge = document.getElementById('row-count-badge');
+
+      const toggleEmptyBtn = document.getElementById('toggle-empty-btn');
+      const toggleEmptyLabel = document.getElementById('toggle-empty-label');
+      const resetFilterBtn = document.getElementById('reset-filter-btn');
+      const emptyState = document.getElementById('empty-state');
+      const tableSection = document.getElementById('users-table-section');
+
+      const userModal = document.getElementById('user-modal');
+      const addUserBtn = document.getElementById('add-user-btn');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+      const userForm = document.getElementById('user-form');
+      const modalTitle = document.getElementById('modal-title');
+
+      const confirmDialog = document.getElementById('confirm-dialog');
+      const cancelConfirmBtn = document.getElementById('cancel-confirm-btn');
+      const confirmDeactivateBtn = document.getElementById('confirm-deactivate-btn');
+
+      const toastBanner = document.getElementById('toast-banner');
+      const toastMessage = document.getElementById('toast-message');
+      const closeToast = document.getElementById('close-toast');
+
+      let forceEmpty = false;
+
+      function applyFilters() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const roleVal = filterRole.value;
+        const statusVal = filterStatus.value;
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+          const text = row.textContent.toLowerCase();
+          const rRole = row.getAttribute('data-role');
+          const rStatus = row.getAttribute('data-status');
+
+          const matchQ = !q || text.includes(q);
+          const matchRole = roleVal === 'all' || rRole === roleVal;
+          const matchStatus = statusVal === 'all' || rStatus === statusVal;
+          const show = !forceEmpty && matchQ && matchRole && matchStatus;
+
+          row.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        emptyState.hidden = visibleCount > 0;
+        tableSection.hidden = visibleCount === 0;
+        rowCountBadge.textContent = 'Menampilkan ' + visibleCount + ' akun';
+        toggleEmptyLabel.textContent = forceEmpty ? 'Tampilkan Daftar' : 'Simulasi Kosong';
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (filterRole) filterRole.addEventListener('change', applyFilters);
+      if (filterStatus) filterStatus.addEventListener('change', applyFilters);
+
+      if (toggleEmptyBtn) {
+        toggleEmptyBtn.addEventListener('click', function () {
+          forceEmpty = !forceEmpty;
+          applyFilters();
+        });
+      }
+
+      if (resetFilterBtn) {
+        resetFilterBtn.addEventListener('click', function () {
+          forceEmpty = false;
+          searchInput.value = '';
+          filterRole.value = 'all';
+          filterStatus.value = 'all';
+          applyFilters();
+        });
+      }
+
+      if (addUserBtn) {
+        addUserBtn.addEventListener('click', function () {
+          modalTitle.textContent = 'Tambah Akun Pengguna';
+          userModal.hidden = false;
+        });
+      }
+
+      document.querySelectorAll('.edit-user-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modalTitle.textContent = 'Ubah Akun Pengguna';
+          userModal.hidden = false;
+        });
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', function () { userModal.hidden = true; });
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', function () { userModal.hidden = true; });
+
+      if (userForm) {
+        userForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          userModal.hidden = true;
+          toastMessage.textContent = 'Data akun pengguna berhasil disimpan dan otomatis tercatat di audit_logs.';
+          toastBanner.hidden = false;
+        });
+      }
+
+      document.querySelectorAll('.deactivate-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          confirmDialog.hidden = false;
+        });
+      });
+
+      if (cancelConfirmBtn) cancelConfirmBtn.addEventListener('click', function () { confirmDialog.hidden = true; });
+      if (confirmDeactivateBtn) {
+        confirmDeactivateBtn.addEventListener('click', function () {
+          confirmDialog.hidden = true;
+          toastMessage.textContent = 'Akun dinonaktifkan, token Laravel Sanctum dicabut, dan dicatat di audit_logs.';
+          toastBanner.hidden = false;
+        });
+      }
+
+      if (closeToast) closeToast.addEventListener('click', function () { toastBanner.hidden = true; });
+
+      if (roleSwitcher) {
+        roleSwitcher.addEventListener('change', function () {
+          if (roleSwitcher.value === 'non-admin') {
+            adminWorkspace.hidden = true;
+            permissionBlocked.hidden = false;
+            topbarName.textContent = 'dr. Ratna Sari, M.KM';
+            topbarAvatar.textContent = 'RS';
+          } else {
+            adminWorkspace.hidden = false;
+            permissionBlocked.hidden = true;
+            topbarName.textContent = 'Agus Prasetyo, S.Kom';
+            topbarAvatar.textContent = 'AP';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

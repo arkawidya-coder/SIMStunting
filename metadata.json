@@ -1,0 +1,6 @@
+{
+  "name": "Sistem Pemantauan Stunting",
+  "description": "Dasbor kesehatan masyarakat terpadu untuk pemantauan status gizi balita, analisis spasial stunting, zona prioritas, kandidat dapur MBG, rekapitulasi wilayah, dan manajemen pengguna.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB-08: Kandidat Dapur MBG</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0311c965c33f967f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'primary-hover': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1D4ED8',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'text-primary': '#0F172A',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-focus': '#2563EB',
+        'success': '#12883E',
+        'success-subtle': '#F0FDF4',
+        'on-success-subtle': '#15803D',
+        'warning': '#B36205',
+        'warning-subtle': '#FFFBEB',
+        'on-warning-subtle': '#B45309',
+        'danger': '#DC2626',
+        'danger-subtle': '#FEF2F2',
+        'on-danger-subtle': '#B91C1C',
+        'info': '#027DBC',
+        'info-subtle': '#F0F9FF',
+        'on-info-subtle': '#0369A1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'h3': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'h2': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'h3': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .card-elevation {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex antialiased">
+
+  <!-- LEFT SIDEBAR (240px) -->
+  <aside class="w-[240px] shrink-0 bg-surface border-r border-border flex flex-col justify-between min-h-screen">
+    <div>
+      <div class="px-lg py-lg border-b border-border flex items-center gap-md">
+        <div class="w-9 h-9 rounded-md bg-primary-subtle border border-border flex items-center justify-center text-primary shrink-0">
+          <span class="material-symbols-outlined text-h2" aria-hidden="true">health_and_safety</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label" class="font-label text-label text-text-primary leading-tight">
+            Sistem Pemantauan Stunting
+          </p>
+          <p data-design-text-token="caption" class="text-caption text-text-secondary truncate">
+            Dashboard Kesehatan Masyarakat
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Utama" class="p-md space-y-xs">
+        <a href="../web-02/DashboardRingkasan.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">dashboard</span>
+          <span>Dasbor Ringkasan</span>
+        </a>
+        <a href="../web-03/MonitoringStatusGizi.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">monitor_heart</span>
+          <span>Monitoring Status Gizi</span>
+        </a>
+        <a href="../web-06/PetaPersebaranStunting.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">map</span>
+          <span>Peta Persebaran Stunting</span>
+        </a>
+        <a href="../web-07/AnalisisZonaPrioritas.html" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">radar</span>
+          <span>Analisis Zona Prioritas</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded-md bg-primary-subtle text-on-primary-subtle font-body-medium text-body-medium">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">soup_kitchen</span>
+          <span>Kandidat Dapur MBG</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded-md text-text-secondary hover:bg-surface-muted hover:text-text-primary text-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">summarize</span>
+          <span>Rekapitulasi Wilayah</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-border">
+      <button type="button" class="w-full flex items-center gap-md px-md py-sm rounded-md text-on-danger-subtle hover:bg-danger-subtle font-body-medium text-body-medium transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- RIGHT SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- TOPBAR -->
+    <header class="min-h-[72px] bg-surface border-b border-border px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div>
+        <div class="flex items-center gap-sm">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-text-primary">Kandidat Dapur MBG</h1>
+          <span class="inline-flex items-center px-sm py-xs rounded-full bg-info-subtle text-on-info-subtle border border-border font-label text-label">
+            Data Ilustratif (Prototipe)
+          </span>
+        </div>
+        <p data-design-text-token="caption" class="text-caption text-text-secondary">
+          Pemeringkatan kandidat dapur MBG aktif berdasarkan jarak garis lurus PostGIS (SRID 4326) dari zona prioritas terpilih
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-surface-muted border border-border text-caption text-text-primary">
+            <span class="material-symbols-outlined text-h3 text-primary" aria-hidden="true">straighten</span>
+            <span>Batas Layanan: <strong class="tabular-nums">6 km</strong> (Perlu Validasi)</span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-success-subtle border border-border text-caption text-on-success-subtle">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">sync</span>
+            <span>Data terakhir diperbarui: 27 Des 2026, 09:30 WIB</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-md pl-md border-l border-border">
+          <div class="text-right">
+            <p id="topbar-user-name" class="font-body-medium text-body-medium text-text-primary">dr. Ratna Sari, M.KM</p>
+            <select id="role-switcher" aria-label="Pratinjau Peran Pengguna" class="text-caption text-text-secondary bg-transparent border-0 p-0 pr-lg focus:ring-0 cursor-pointer">
+              <option value="dinkes" selected>Dinas Kesehatan Kabupaten (Kelola)</option>
+              <option value="kapus">Kepala Puskesmas (Ditolak 403)</option>
+            </select>
+          </div>
+          <div id="topbar-avatar" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label shrink-0">RS</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-xl space-y-lg flex flex-col">
+
+      <!-- 403 PERMISSION BLOCKED VIEW (Non-Dinkes Role Preview) -->
+      <section id="permission-blocked" hidden class="bg-surface border border-border rounded-md p-xl card-elevation flex flex-col items-center justify-center text-center min-h-[420px] space-y-md">
+        <div class="w-12 h-12 rounded-full bg-danger-subtle text-on-danger-subtle flex items-center justify-center">
+          <span class="material-symbols-outlined text-h1" aria-hidden="true">lock</span>
+        </div>
+        <div class="space-y-xs max-w-prose">
+          <h2 class="font-h2 text-h2 text-text-primary">Akses Dibatasi (HTTP 403)</h2>
+          <p class="text-body text-text-secondary">
+            Halaman Kandidat Dapur MBG hanya tersedia untuk peran <strong>Dinas Kesehatan Kabupaten</strong>. Kepala Puskesmas dan peran lain tidak memiliki hak akses ke modul penentuan kandidat Dapur MBG.
+          </p>
+        </div>
+        <a href="../web-07/AnalisisZonaPrioritas.html" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-h3" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Analisis Zona Prioritas</span>
+        </a>
+      </section>
+
+      <!-- DINKES MAIN VIEW -->
+      <div id="dinkes-workspace" class="space-y-lg flex-1 flex flex-col">
+
+        <!-- BREADCRUMB & ZONE SELECTOR BAR -->
+        <section aria-label="Navigasi dan Pilihan Zona Prioritas" class="bg-surface border border-border rounded-md p-md card-elevation flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-md">
+            <a href="../web-07/AnalisisZonaPrioritas.html" class="h-9 px-md rounded-md bg-surface hover:bg-surface-muted text-text-primary border border-border font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">arrow_back</span>
+              <span>Kembali ke Zona</span>
+            </a>
+
+            <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-caption text-text-secondary">
+              <a href="../web-07/AnalisisZonaPrioritas.html" class="hover:text-primary">Analisis Zona Prioritas</a>
+              <span class="material-symbols-outlined text-body" aria-hidden="true">chevron_right</span>
+              <span class="font-body-medium text-text-primary">Kandidat Dapur MBG</span>
+            </nav>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <div class="flex items-center gap-sm">
+              <label for="posyandu-select" class="font-label text-label text-text-primary">Zona Posyandu:</label>
+              <select id="posyandu-select" class="h-9 px-md rounded-md bg-surface border border-border text-body text-text-primary focus:outline-none focus:border-border-focus focus:ring-2 focus:ring-primary-subtle">
+                <option value="melati-01" selected>#1 Posyandu Melati 01 (42 kasus · Tinggi)</option>
+                <option value="kenanga-04">#2 Posyandu Kenanga 04 (28 kasus · Sedang)</option>
+                <option value="mawar-02">#3 Posyandu Mawar 02 (12 kasus · Rendah)</option>
+              </select>
+            </div>
+
+            <button id="toggle-empty-btn" type="button" class="h-9 px-md rounded-md bg-surface hover:bg-surface-muted text-text-secondary border border-border font-label text-label inline-flex items-center gap-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-h3" aria-hidden="true">filter_alt_off</span>
+              <span id="toggle-empty-label">Simulasi 0 Kandidat</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- LIMITATION & SPATIAL RULE BANNER -->
+        <div role="note" class="bg-warning-subtle border border-border rounded-md px-lg py-sm flex items-start gap-sm text-on-warning-subtle">
+          <span class="material-symbols-outlined text-h2 shrink-0" aria-hidden="true">info</span>
+          <p class="text-body">
+            <strong>Catatan Keterbatasan Spasial:</strong> Jarak dihitung menggunakan jarak garis lurus (<span class="font-mono text-mono">ST_Distance geography SRID 4326</span>) terhadap <span class="font-mono text-mono">dapur_mbg</span> aktif; batas layanan <strong>6 km / 30 menit</strong> berstatus <strong>Perlu Validasi</strong> (bukan optimasi rute).
+          </p>
+        </div>
+
+        <!-- EMPTY STATE (TC-US14-02) -->
+        <section id="empty-state" hidden class="bg-surface border border-border rounded-md p-xl card-elevation flex flex-col items-center justify-center text-center min-h-[400px] space-y-md">
+          <div class="w-12 h-12 rounded-full bg-surface-muted text-text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-h1" aria-hidden="true">location_off</span>
+          </div>
+          <div class="space-y-xs max-w-prose">
+            <h2 class="font-h2 text-h2 text-text-primary">Tidak ditemukan kandidat Dapur MBG dalam radius layanan</h2>
+            <p class="text-body text-text-secondary">
+              Belum ada titik <span class="font-mono text-mono">dapur_mbg</span> aktif berkoordinat SRID 4326 valid dalam radius layanan 6 km dari Posyandu terpilih.
+            </p>
+          </div>
+          <button id="restore-candidates-btn" type="button" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-body-medium text-body-medium inline-flex items-center gap-xs transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-h3" aria-hidden="true">refresh</span>
+            <span>Tampilkan Data Kandidat</span>
+          </button>
+        </section>
+
+        <!-- MAIN WORKSPACE: DISTANCE MAP (7 cols) + CANDIDATE CARDS (5 cols) -->
+        <div id="candidates-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-lg flex-1">
+
+          <!-- LEFT: STRAIGHT-LINE DISTANCE MAP -->
+          <section aria-label="Peta Garis Jarak ke Kandidat Dapur MBG" class="lg:col-span-7 bg-surface border border-border rounded-md overflow-hidden card-elevation flex flex-col min-h-[520px]">
+            <div class="px-lg py-md border-b border-border flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 id="map-zone-title" class="font-h2 text-h2 text-text-primary">Peta Jarak Garis Lurus — Posyandu Melati 01</h2>
+                <p id="map-zone-subtitle" class="text-caption text-text-secondary">Desa Cipagalo, Kec. Bojongsoang · 42 kasus stunting unik · 4 kandidat dapur aktif</p>
+              </div>
+              <span class="font-mono text-mono px-sm py-xs rounded-md bg-surface-muted border border-border text-text-secondary">
+                SRID 4326
+              </span>
+            </div>
+
+            <div class="relative flex-1 bg-background overflow-hidden">
+              <svg id="mbg-map-svg" viewBox="0 0 680 460" class="w-full h-full transition-transform duration-surface-enter" role="img" aria-label="Peta jarak garis lurus dari Posyandu Melati 01 ke empat kandidat Dapur MBG">
+                <rect width="680" height="460" fill="#F8FAFC"></rect>
+                <path d="M 0 340 Q 220 290, 400 320 T 680 265" fill="none" stroke="#DBEAFE" stroke-width="14"></path>
+                <polygon points="40,30 330,25 320,235 35,225" fill="#FFFFFF" fill-opacity="0.6" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+                <polygon points="330,25 635,40 615,255 320,235" fill="#FFFFFF" fill-opacity="0.5" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+                <polygon points="35,225 320,235 350,430 55,420" fill="#FFFFFF" fill-opacity="0.5" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+                <polygon points="320,235 615,255 650,430 350,430" fill="#FFFFFF" fill-opacity="0.6" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+
+                <!-- 6 km Service Radius Boundary & 2 km Buffer Zone -->
+                <circle cx="310" cy="230" r="195" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+                <circle cx="310" cy="230" r="78" fill="#DC2626" fill-opacity="0.10" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6 3"></circle>
+
+                <!-- Straight Distance Lines to Candidates -->
+                <line id="line-dapur-1" x1="310" y1="230" x2="395" y2="155" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 3"></line>
+                <line id="line-dapur-2" x1="310" y1="230" x2="185" y2="170" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                <line id="line-dapur-3" x1="310" y1="230" x2="455" y2="310" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                <line id="line-dapur-4" x1="310" y1="230" x2="145" y2="355" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 4"></line>
+
+                <!-- Distance Pill Labels -->
+                <g>
+                  <rect x="330" y="178" width="54" height="18" rx="9" fill="#EFF6FF" stroke="#2563EB"></rect>
+                  <text x="357" y="191" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">1,24 km</text>
+                </g>
+                <g>
+                  <rect x="218" y="186" width="54" height="18" rx="9" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                  <text x="245" y="199" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">2,18 km</text>
+                </g>
+                <g>
+                  <rect x="360" y="264" width="54" height="18" rx="9" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                  <text x="387" y="277" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">3,65 km</text>
+                </g>
+                <g>
+                  <rect x="195" y="290" width="54" height="18" rx="9" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+                  <text x="222" y="303" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">5,12 km</text>
+                </g>
+
+                <!-- Center Priority Posyandu Marker -->
+                <g>
+                  <circle cx="310" cy="230" r="15" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                  <text x="310" y="234" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">P1</text>
+                  <rect x="252" y="249" width="116" height="20" rx="4" fill="#FFFFFF" stroke="#DC2626"></rect>
+                  <text x="310" y="263" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Posyandu Melati 01</text>
+                </g>
+
+                <!-- Candidate 1 (Selected) -->
+                <g class="map-candidate cursor-pointer" data-id="dapur-1" tabindex="0" role="button" aria-label="Dapur MBG Cipagalo Sehat, jarak 1,24 km">
+                  <circle cx="395" cy="155" r="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                  <text x="395" y="159" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">#1</text>
+                  <rect x="335" y="118" width="120" height="20" rx="4" fill="#FFFFFF" stroke="#2563EB"></rect>
+                  <text x="395" y="132" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Dapur Cipagalo Sehat</text>
+                </g>
+
+                <!-- Candidate 2 -->
+                <g class="map-candidate cursor-pointer" data-id="dapur-2" tabindex="0" role="button" aria-label="Dapur MBG Bojongsoang Timur, jarak 2,18 km">
+                  <circle cx="185" cy="170" r="13" fill="#12883E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                  <text x="185" y="174" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">#2</text>
+                  <rect x="115" y="133" width="140" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <text x="185" y="147" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Dapur Bojongsoang Timur</text>
+                </g>
+
+                <!-- Candidate 3 -->
+                <g class="map-candidate cursor-pointer" data-id="dapur-3" tabindex="0" role="button" aria-label="Dapur MBG Buahbatu Lestari, jarak 3,65 km">
+                  <circle cx="455" cy="310" r="13" fill="#12883E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                  <text x="455" y="314" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">#3</text>
+                  <rect x="390" y="328" width="130" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <text x="455" y="342" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Dapur Buahbatu Lestari</text>
+                </g>
+
+                <!-- Candidate 4 -->
+                <g class="map-candidate cursor-pointer" data-id="dapur-4" tabindex="0" role="button" aria-label="Dapur MBG Dayeuhkolot Mandiri, jarak 5,12 km">
+                  <circle cx="145" cy="355" r="13" fill="#12883E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                  <text x="145" y="359" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">#4</text>
+                  <rect x="75" y="373" width="140" height="20" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+                  <text x="145" y="387" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="600" font-family="Inter, sans-serif">Dapur Dayeuhkolot Mandiri</text>
+                </g>
+              </svg>
+
+              <!-- Zoom Controls -->
+              <div class="absolute top-md right-md flex flex-col bg-surface border border-border rounded-md overflow-hidden card-elevation">
+                <button id="zoom-in" type="button" aria-label="Perbesar peta" class="w-9 h-9 flex items-center justify-center text-text-primary hover:bg-surface-muted border-b border-border">
+                  <span class="material-symbols-outlined text-h2" aria-hidden="true">add</span>
+                </button>
+                <button id="zoom-out" type="button" aria-label="Perkecil peta" class="w-9 h-9 flex items-center justify-center text-text-primary hover:bg-surface-muted border-b border-border">
+                  <span class="material-symbols-outlined text-h2" aria-hidden="true">remove</span>
+                </button>
+                <button id="zoom-reset" type="button" aria-label="Atur ulang tampilan peta" class="w-9 h-9 flex items-center justify-center text-text-secondary hover:bg-surface-muted">
+                  <span class="material-symbols-outlined text-h2" aria-hidden="true">my_location</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="px-lg py-sm border-t border-border flex flex-wrap items-center justify-between gap-sm text-caption text-text-secondary">
+              <div class="flex flex-wrap items-center gap-md">
+                <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span>Posyandu Prioritas</span>
+                <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span>Kandidat Terpilih</span>
+                <span class="inline-flex items-center gap-xs"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Dapur MBG Aktif</span>
+              </div>
+              <span>Lingkaran luar: batas layanan 6 km</span>
+            </div>
+          </section>
+
+          <!-- RIGHT: SORTED MBG CANDIDATE LIST -->
+          <section aria-label="Daftar Kandidat Dapur MBG Terurut Terdekat" class="lg:col-span-5 flex flex-col gap-md">
+            <div class="bg-surface border border-border rounded-md p-md card-elevation flex items-center justify-between">
+              <div>
+                <h2 class="font-h2 text-h2 text-text-primary">Peringkat Jarak Terdekat</h2>
+                <p class="text-caption text-text-secondary">Diurutkan berdasarkan <span class="font-mono text-mono">ST_Distance</span> terdekat</p>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-primary-subtle text-on-primary-subtle font-label text-label tabular-nums">
+                4 Aktif
+              </span>
+            </div>
+
+            <!-- Candidate Cards -->
+            <div class="space-y-md">
+
+              <!-- Card #1 (Selected) -->
+              <article data-candidate-card="dapur-1" data-component-id="CMP-W12" data-component-type="mbg-candidate-card" data-component-variant="selected" class="candidate-card cursor-pointer bg-surface border-2 border-primary rounded-md p-lg card-elevation space-y-sm transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label flex items-center justify-center shrink-0 tabular-nums">#1</span>
+                    <div>
+                      <h3 class="font-h3 text-h3 text-text-primary">Dapur MBG Cipagalo Sehat</h3>
+                      <p class="text-caption text-text-secondary">Jl. Terusan Buahbatu No. 48, Desa Cipagalo</p>
+                    </div>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label shrink-0">Aktif</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm pt-xs">
+                  <div class="p-sm rounded-md bg-primary-subtle border border-border">
+                    <p class="text-caption text-on-primary-subtle">Jarak Garis Lurus</p>
+                    <p class="font-h3 text-h3 text-on-primary-subtle tabular-nums">1.240 m <span class="text-caption font-body">(1,24 km)</span></p>
+                  </div>
+                  <div class="p-sm rounded-md bg-background border border-border">
+                    <p class="text-caption text-text-secondary">Kapasitas Porsi/Hari</p>
+                    <p class="font-h3 text-h3 text-text-primary tabular-nums">1.500 porsi</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-xs pt-xs text-caption text-text-secondary">
+                  <span class="font-mono text-mono">-6.9742, 107.6381</span>
+                  <span>Dalam zona buffer 2.000 m</span>
+                </div>
+              </article>
+
+              <!-- Card #2 -->
+              <article data-candidate-card="dapur-2" data-component-id="CMP-W12" data-component-type="mbg-candidate-card" data-component-variant="default" class="candidate-card cursor-pointer bg-surface border border-border hover:border-primary rounded-md p-lg card-elevation space-y-sm transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-surface-muted text-text-primary font-label text-label flex items-center justify-center shrink-0 tabular-nums">#2</span>
+                    <div>
+                      <h3 class="font-h3 text-h3 text-text-primary">Dapur MBG Bojongsoang Timur</h3>
+                      <p class="text-caption text-text-secondary">Jl. Raya Bojongsoang Km 6, Desa Lengkong</p>
+                    </div>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label shrink-0">Aktif</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm pt-xs">
+                  <div class="p-sm rounded-md bg-background border border-border">
+                    <p class="text-caption text-text-secondary">Jarak Garis Lurus</p>
+                    <p class="font-h3 text-h3 text-text-primary tabular-nums">2.180 m <span class="text-caption font-body">(2,18 km)</span></p>
+                  </div>
+                  <div class="p-sm rounded-md bg-background border border-border">
+                    <p class="text-caption text-text-secondary">Kapasitas Porsi/Hari</p>
+                    <p class="font-h3 text-h3 text-text-primary tabular-nums">1.200 porsi</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-xs pt-xs text-caption text-text-secondary">
+                  <span class="font-mono text-mono">-6.9815, 107.6214</span>
+                  <span>Dalam batas layanan 6 km</span>
+                </div>
+              </article>
+
+              <!-- Card #3 -->
+              <article data-candidate-card="dapur-3" data-component-id="CMP-W12" data-component-type="mbg-candidate-card" data-component-variant="default" class="candidate-card cursor-pointer bg-surface border border-border hover:border-primary rounded-md p-lg card-elevation space-y-sm transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-surface-muted text-text-primary font-label text-label flex items-center justify-center shrink-0 tabular-nums">#3</span>
+                    <div>
+                      <h3 class="font-h3 text-h3 text-text-primary">Dapur MBG Buahbatu Lestari</h3>
+                      <p class="text-caption text-text-secondary">Jl. Cijagra Indah No. 12, Kec. Bojongsoang</p>
+                    </div>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label shrink-0">Aktif</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm pt-xs">
+                  <div class="p-sm rounded-md bg-background border border-border">
+                    <p class="text-caption text-text-secondary">Jarak Garis Lurus</p>
+                    <p class="font-h3 text-h3 text-text-primary tabular-nums">3.650 m <span class="text-caption font-body">(3,65 km)</span></p>
+                  </div>
+                  <div class="p-sm rounded-md bg-background border border-border">
+                    <p class="text-caption text-text-secondary">Kapasitas Porsi/Hari</p>
+                    <p class="font-h3 text-h3 text-text-primary tabular-nums">2.000 porsi</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-xs pt-xs text-caption text-text-secondary">
+                  <span class="font-mono text-mono">-6.9608, 107.6512</span>
+                  <span>Dalam batas layanan 6 km</span>
+                </div>
+              </article>
+
+              <!-- Card #4 -->
+              <article data-candidate-card="dapur-4" data-component-id="CMP-W12" data-component-type="mbg-candidate-card" data-component-variant="default" class="candidate-card cursor-pointer bg-surface border border-border hover:border-primary rounded-md p-lg card-elevation space-y-sm transition-colors duration-state-change">
+                <div class="flex items-start justify-between gap-sm">
+                  <div class="flex items-start gap-sm">
+                    <span class="w-7 h-7 rounded-full bg-surface-muted text-text-primary font-label text-label flex items-center justify-center shrink-0 tabular-nums">#4</span>
+                    <div>
+                      <h3 class="font-h3 text-h3 text-text-primary">Dapur MBG Dayeuhkolot Mandiri</h3>
+                      <p class="text-caption text-text-secondary">Jl. Moch. Toha Km 7, Kec. Dayeuhkolot</p>
+                    </div>
+                  </div>
+                  <span class="px-sm py-xs rounded-full bg-success-subtle text-on-success-subtle font-label text-label shrink-0">Aktif</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-sm pt-xs">
+                  <div class="p-sm rounded-md bg-background border border-border">
+                    <p class="text-caption text-text-secondary">Jarak Garis Lurus</p>
+                    <p class="font-h3 text-h3 text-text-primary tabular-nums">5.120 m <span class="text-caption font-body">(5,12 km)</span></p>
+                  </div>
+                  <div class="p-sm rounded-md bg-background border border-border">
+                    <p class="text-caption text-text-secondary">Kapasitas Porsi/Hari</p>
+                    <p class="font-h3 text-h3 text-text-primary tabular-nums">1.800 porsi</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-xs pt-xs text-caption text-text-secondary">
+                  <span class="font-mono text-mono">-6.9924, 107.6105</span>
+                  <span>Dalam batas layanan 6 km</span>
+                </div>
+              </article>
+
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const roleSwitcher = document.getElementById('role-switcher');
+      const dinkesWorkspace = document.getElementById('dinkes-workspace');
+      const permissionBlocked = document.getElementById('permission-blocked');
+      const topbarName = document.getElementById('topbar-user-name');
+      const topbarAvatar = document.getElementById('topbar-avatar');
+
+      const toggleEmptyBtn = document.getElementById('toggle-empty-btn');
+      const toggleEmptyLabel = document.getElementById('toggle-empty-label');
+      const restoreBtn = document.getElementById('restore-candidates-btn');
+      const emptyState = document.getElementById('empty-state');
+      const candidatesWorkspace = document.getElementById('candidates-workspace');
+
+      const posyanduSelect = document.getElementById('posyandu-select');
+      const mapZoneTitle = document.getElementById('map-zone-title');
+      const mapZoneSubtitle = document.getElementById('map-zone-subtitle');
+
+      const zoneInfo = {
+        'melati-01': {
+          title: 'Peta Jarak Garis Lurus — Posyandu Melati 01',
+          subtitle: 'Desa Cipagalo, Kec. Bojongsoang · 42 kasus stunting unik · 4 kandidat dapur aktif'
+        },
+        'kenanga-04': {
+          title: 'Peta Jarak Garis Lurus — Posyandu Kenanga 04',
+          subtitle: 'Desa Lengkong, Kec. Bojongsoang · 28 kasus stunting unik · 4 kandidat dapur aktif'
+        },
+        'mawar-02': {
+          title: 'Peta Jarak Garis Lurus — Posyandu Mawar 02',
+          subtitle: 'Desa Citeureup, Kec. Dayeuhkolot · 12 kasus stunting unik · 4 kandidat dapur aktif'
+        }
+      };
+
+      let isEmptyMode = false;
+
+      function updateEmptyView(empty) {
+        isEmptyMode = empty;
+        emptyState.hidden = !empty;
+        candidatesWorkspace.hidden = empty;
+        toggleEmptyLabel.textContent = empty ? 'Tampilkan Kandidat' : 'Simulasi 0 Kandidat';
+      }
+
+      if (toggleEmptyBtn) {
+        toggleEmptyBtn.addEventListener('click', function () {
+          updateEmptyView(!isEmptyMode);
+        });
+      }
+
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', function () {
+          updateEmptyView(false);
+        });
+      }
+
+      if (posyanduSelect) {
+        posyanduSelect.addEventListener('change', function () {
+          const info = zoneInfo[posyanduSelect.value] || zoneInfo['melati-01'];
+          mapZoneTitle.textContent = info.title;
+          mapZoneSubtitle.textContent = info.subtitle;
+        });
+      }
+
+      if (roleSwitcher) {
+        roleSwitcher.addEventListener('change', function () {
+          if (roleSwitcher.value === 'kapus') {
+            dinkesWorkspace.hidden = true;
+            permissionBlocked.hidden = false;
+            topbarName.textContent = 'dr. Hendra Wijaya';
+            topbarAvatar.textContent = 'HW';
+          } else {
+            dinkesWorkspace.hidden = false;
+            permissionBlocked.hidden = true;
+            topbarName.textContent = 'dr. Ratna Sari, M.KM';
+            topbarAvatar.textContent = 'RS';
+          }
+        });
+      }
+
+      // Candidate selection sync between cards and SVG map lines
+      const cards = document.querySelectorAll('.candidate-card');
+      const mapMarkers = document.querySelectorAll('.map-candidate');
+
+      function selectCandidate(id) {
+        cards.forEach(function (card) {
+          const active = card.getAttribute('data-candidate-card') === id;
+          card.classList.toggle('border-2', active);
+          card.classList.toggle('border-primary', active);
+          card.classList.toggle('border', !active);
+          card.classList.toggle('border-border', !active);
+        });
+
+        ['dapur-1', 'dapur-2', 'dapur-3', 'dapur-4'].forEach(function (key) {
+          const line = document.getElementById('line-' + key);
+          if (!line) return;
+          const active = key === id;
+          line.setAttribute('stroke', active ? '#2563EB' : '#64748B');
+          line.setAttribute('stroke-width', active ? '2.5' : '1.5');
+        });
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectCandidate(card.getAttribute('data-candidate-card'));
+        });
+      });
+
+      mapMarkers.forEach(function (marker) {
+        marker.addEventListener('click', function () {
+          selectCandidate(marker.getAttribute('data-id'));
+        });
+      });
+
+      // SVG Zoom controls
+      const svg = document.getElementById('mbg-map-svg');
+      const zoomIn = document.getElementById('zoom-in');
+      const zoomOut = document.getElementById('zoom-out');
+      const zoomReset = document.getElementById('zoom-reset');
+      let scale = 1;
+
+      function applyZoom() {
+        if (svg) svg.style.transform = 'scale(' + scale + ')';
+      }
+
+      if (zoomIn) zoomIn.addEventListener('click', function () { scale = Math.min(1.6, +(scale + 0.15).toFixed(2)); applyZoom(); });
+      if (zoomOut) zoomOut.addEventListener('click', function () { scale = Math.max(0.85, +(scale - 0.15).toFixed(2)); applyZoom(); });
+      if (zoomReset) zoomReset.addEventListener('click', function () { scale = 1; applyZoom(); });
+    })();
+  </script>
+
+
+</body></html>
