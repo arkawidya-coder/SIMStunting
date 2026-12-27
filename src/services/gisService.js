@@ -39,4 +39,14 @@ export const gisService = {
     if (ENV.IS_DEMO_MODE) return mockApiAdapter.getMasterWilayah();
     return apiRequest('/api/administrasi/wilayah');
   },
+
+  async createWilayah(payload) {
+    if (ENV.IS_SUPABASE_MODE) return supabaseAdapter.createWilayah(payload);
+    throw new Error('Entri wilayah baru hanya tersedia pada mode Supabase.');
+  },
+
+  async createPosyandu(payload) {
+    if (ENV.IS_SUPABASE_MODE) return supabaseAdapter.createPosyandu(payload);
+    throw new Error('Entri posyandu baru hanya tersedia pada mode Supabase.');
+  },
 };

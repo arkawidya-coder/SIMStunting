@@ -1078,6 +1078,133 @@ export const supabaseAdapter = {
     };
   },
 
+  async createWilayah(payload) {
+    const actor = await assertPermission(
+      'canManageUsers',
+      'Akses ditolak (HTTP 403): Hanya Administrator Sistem yang dapat menambah wilayah.'
+    );
+    const client = assertClient();
+    const ts = Date.now();
+    const slug = String(payload.nama || 'wilayah')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    const id = `wil-${slug}-${String(ts).slice(-4)}`;
+    const lat = Number(payload.centerLat ?? -1.2715);
+    const lng = Number(payload.centerLng ?? 116.8345);
+    const dLat = 0.007;
+    const dLng = 0.008;
+    const geometryGeoJson = {
+      type: 'Polygon',
+      coordinates: [
+        [
+          [Number((lng - dLng).toFixed(5)), Number((lat + dLat).toFixed(5))],
+          [Number((lng + dLng).toFixed(5)), Number((lat + dLat).toFixed(5))],
+          [Number((lng + dLng).toFixed(5)), Number((lat - dLat).toFixed(5))],
+          [Number((lng - dLng).toFixed(5)), Number((lat - dLat).toFixed(5))],
+          [Number((lng - dLng).toFixed(5)), Number((lat + dLat).toFixed(5))],
+        ],
+      ],
+    };
+
+    const desaList = String(payload.desaList || payload.nama || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const { data, error } = await client
+      .from('wilayah')
+      .insert({
+        id,
+        kode: String(payload.kode || '').trim(),
+        nama: String(payload.nama || '').trim(),
+        puskesmas: String(payload.puskesmas || '').trim(),
+        desa_list: desaList.length > 0 ? desaList : [String(payload.nama || '').trim()],
+        jumlah_posyandu: 0,
+        status_aktif: true,
+        geometry_geojson: geometryGeoJson,
+      })
+      .select()
+      .single();
+    if (error) throwApiError(error);
+
+    await client.from('audit_logs').insert({
+      id: `aud-${ts}`,
+      waktu: getCurrentWibTimestamp(),
+      aktor: actor.nama,
+      peran: actor.role,
+      entitas: 'wilayah',
+      aksi: `Menambahkan master wilayah ${data.nama} (${data.kode}).`,
+      status: 'Berhasil',
+    });
+
+    return { item: mapWilayahRow(data) };
+  },
+
+  async createPosyandu(payload) {
+    const actor = await assertPermission(
+      'canManageUsers',
+      'Akses ditolak (HTTP 403): Hanya Administrator Sistem yang dapat menambah posyandu.'
+    );
+    const client = assertClient();
+    const { data: wil, error: wilErr } = await client
+      .from('wilayah')
+      .select('id, nama, puskesmas, jumlah_posyandu')
+      .eq('id', payload.wilayahId)
+      .single();
+    if (wilErr) throwApiError(wilErr);
+
+    const ts = Date.now();
+    const slug = String(payload.nama || 'posyandu')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    const id = `pos-${slug}-${String(ts).slice(-4)}`;
+
+    const { data, error } = await client
+      .from('posyandu')
+      .insert({
+        id,
+        nama: String(payload.nama || '').trim(),
+        desa: String(payload.desa || wil.nama).trim(),
+        kecamatan: String(payload.kecamatan || 'Kec. Balikpapan Kota').trim(),
+        wilayah_id: wil.id,
+        puskesmas: wil.puskesmas,
+        latitude: Number(payload.latitude),
+        longitude: Number(payload.longitude),
+        sasaran_balita: Number(payload.sasaranBalita || 0),
+        balita_diukur: 0,
+        stunting_count: 0,
+        severely_stunted_count: 0,
+        underweight_count: 0,
+        wasting_count: 0,
+        priority_level: 'Rendah',
+        koordinat_anomali: false,
+        catatan_anomali: null,
+        update_terakhir: getCurrentWibTimestamp(),
+      })
+      .select()
+      .single();
+    if (error) throwApiError(error);
+
+    await client
+      .from('wilayah')
+      .update({ jumlah_posyandu: (wil.jumlah_posyandu || 0) + 1 })
+      .eq('id', wil.id);
+
+    await client.from('audit_logs').insert({
+      id: `aud-${ts}`,
+      waktu: getCurrentWibTimestamp(),
+      aktor: actor.nama,
+      peran: actor.role,
+      entitas: 'posyandu',
+      aksi: `Menambahkan master posyandu ${data.nama} pada wilayah ${wil.nama}.`,
+      status: 'Berhasil',
+    });
+
+    return { item: mapPosyanduRow(data) };
+  },
+
   async getAuditLogs() {
     await assertPermission('canManageUsers');
     const client = assertClient();
