@@ -11,13 +11,13 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { ENV } from '../lib/env';
 import { validateEmail, validatePassword } from '../utils/validators';
 
 export function LoginPage() {
-  const { login, loginWithGoogle, isSessionExpired } = useAuth();
+  const { login, loginWithGoogle, isAuthenticated, isSessionExpired } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -28,6 +28,10 @@ export function LoginPage() {
   const [errorCode, setErrorCode] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
+
+  if (isAuthenticated) {
+    return <Navigate to="/dasbor" replace />;
+  }
 
   const handleGoogleLogin = async () => {
     setSubmitError(null);

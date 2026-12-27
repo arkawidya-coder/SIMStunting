@@ -43,43 +43,66 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
+    let resolvedByAuthEvent = false;
+    const hasOAuthCallback =
+      typeof window !== 'undefined' &&
+      (window.location.search.includes('code=') ||
+        window.location.hash.includes('access_token='));
+
     async function bootstrapSession() {
       try {
         const res = await authService.getCurrentUser();
-        if (!active) return;
+        if (!active || resolvedByAuthEvent) return;
         if (res?.user) {
           setUser(res.user);
           setStatus('authenticated');
           refreshPendingConflicts(res.user.role);
-        } else {
+        } else if (!hasOAuthCallback) {
           setUser(null);
           setStatus('unauthenticated');
         }
       } catch {
-        if (!active) return;
-        setUser(null);
-        setStatus('unauthenticated');
+        if (!active || resolvedByAuthEvent) return;
+        if (!hasOAuthCallback) {
+          setUser(null);
+          setStatus('unauthenticated');
+        }
       }
     }
     bootstrapSession();
 
     let authSubscription = null;
+    let oauthFallbackTimer = null;
     if (ENV.IS_SUPABASE_MODE && supabase) {
+      if (hasOAuthCallback) {
+        oauthFallbackTimer = setTimeout(() => {
+          if (!active || resolvedByAuthEvent) return;
+          setUser(null);
+          setStatus('unauthenticated');
+        }, 5000);
+      }
       const { data } = supabase.auth.onAuthStateChange(async (event) => {
         if (!active) return;
-        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') {
           try {
             const res = await authService.getCurrentUser();
             if (!active) return;
             if (res?.user) {
+              resolvedByAuthEvent = true;
+              if (oauthFallbackTimer) clearTimeout(oauthFallbackTimer);
               setUser(res.user);
               setStatus('authenticated');
               refreshPendingConflicts(res.user.role);
+            } else if (event === 'INITIAL_SESSION' && !hasOAuthCallback) {
+              setUser(null);
+              setStatus('unauthenticated');
             }
           } catch {
             // Abaikan error sementara saat sesi sedang disinkronkan
           }
         } else if (event === 'SIGNED_OUT') {
+          resolvedByAuthEvent = true;
+          if (oauthFallbackTimer) clearTimeout(oauthFallbackTimer);
           setUser(null);
           setStatus('unauthenticated');
         }
@@ -89,6 +112,7 @@ export function AuthProvider({ children }) {
 
     return () => {
       active = false;
+      if (oauthFallbackTimer) clearTimeout(oauthFallbackTimer);
       authSubscription?.unsubscribe();
     };
   }, [refreshPendingConflicts]);
