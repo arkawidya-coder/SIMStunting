@@ -1,7 +1,7 @@
 /**
- * Konfigurasi peta Leaflet (SRID 4326 / WGS84) untuk wilayah Kabupaten Bandung.
+ * Konfigurasi peta Leaflet (SRID 4326 / WGS84) untuk wilayah Kota Balikpapan.
  */
-export const DEFAULT_MAP_CENTER = [-6.9825, 107.6345];
+export const DEFAULT_MAP_CENTER = [-1.2715, 116.8345];
 export const DEFAULT_MAP_ZOOM = 13;
 
 export const OSM_TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';

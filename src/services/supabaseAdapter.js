@@ -408,7 +408,7 @@ export const supabaseAdapter = {
     );
     const client = assertClient();
     const [balitaRes, dupRes] = await Promise.all([
-      client.from('balita').select('*').order('kode_lokal'),
+      client.from('balita').select('*').order('kode_lokal').range(0, 1999),
       client.from('nik_duplicates').select('*').order('id'),
     ]);
     if (balitaRes.error) throwApiError(balitaRes.error);
