@@ -1,5 +1,13 @@
 import { ROLES, getPermissionsForRole } from '../constants/roles';
 import { supabase } from '../lib/supabaseClient';
+import {
+  deriveHazStatus,
+  deriveWazStatus,
+  deriveWhzStatus,
+  formatBulanPendek,
+  formatTanggalIndo,
+  maskNik,
+} from '../utils/anthropometry';
 import { getCurrentWibTimestamp } from '../utils/formatters';
 import { ApiError } from './apiClient';
 
@@ -476,6 +484,153 @@ export const supabaseAdapter = {
       peran: actor.role,
       entitas: 'antropometri',
       aksi: `Memverifikasi pengukuran terbaru untuk balita ${data.kode_lokal}.`,
+      status: 'Berhasil',
+    });
+    return { item: mapBalitaRow(data) };
+  },
+
+  async recordBalitaMeasurement(balitaId, payload) {
+    const actor = await assertPermission(
+      'canVerifyBalita',
+      'Akses ditolak (HTTP 403): Hanya Bidan/Koordinator yang dapat mencatat pengukuran balita.'
+    );
+    const client = assertClient();
+    const { data: existing, error: fetchErr } = await client
+      .from('balita')
+      .select('kode_lokal, riwayat_pengukuran')
+      .eq('id', balitaId)
+      .single();
+    if (fetchErr) throwApiError(fetchErr);
+
+    const tglLabel = formatTanggalIndo(payload.tanggalPengukuran);
+    const blnLabel = formatBulanPendek(payload.tanggalPengukuran);
+    const pengukuranBaru = {
+      haz: payload.haz,
+      waz: payload.waz,
+      whz: payload.whz,
+      beratKg: payload.beratKg,
+      tinggiCm: payload.tinggiCm,
+      tanggal: tglLabel,
+      hazStatus: deriveHazStatus(payload.haz),
+      wazStatus: deriveWazStatus(payload.waz),
+      whzStatus: deriveWhzStatus(payload.whz),
+      kaderPencatat: `${actor.nama} (${actor.role})`,
+    };
+    const nextHistory = [
+      ...(Array.isArray(existing?.riwayat_pengukuran) ? existing.riwayat_pengukuran : []),
+      {
+        haz: payload.haz,
+        waz: payload.waz,
+        whz: payload.whz,
+        bulan: blnLabel,
+        beratKg: payload.beratKg,
+        tinggiCm: payload.tinggiCm,
+        tanggal: tglLabel,
+        usiaBulan: payload.usiaBulan,
+      },
+    ];
+
+    const { data, error } = await client
+      .from('balita')
+      .update({
+        usia_bulan: payload.usiaBulan,
+        status_verifikasi: 'Terverifikasi',
+        pengukuran_terakhir: pengukuranBaru,
+        riwayat_pengukuran: nextHistory,
+      })
+      .eq('id', balitaId)
+      .select()
+      .single();
+    if (error) throwApiError(error);
+
+    await client.from('audit_logs').insert({
+      id: `aud-${Date.now()}`,
+      waktu: getCurrentWibTimestamp(),
+      aktor: actor.nama,
+      peran: actor.role,
+      entitas: 'antropometri',
+      aksi: `Mencatat pengukuran baru untuk ${data.kode_lokal} (BB ${payload.beratKg} kg, TB ${payload.tinggiCm} cm, HAZ ${payload.haz}).`,
+      status: 'Berhasil',
+    });
+    return { item: mapBalitaRow(data) };
+  },
+
+  async createBalitaWithMeasurement(payload) {
+    const actor = await assertPermission(
+      'canVerifyBalita',
+      'Akses ditolak (HTTP 403): Hanya Bidan/Koordinator yang dapat menambahkan data pengukuran balita.'
+    );
+    const client = assertClient();
+    const { data: pos, error: posErr } = await client
+      .from('posyandu')
+      .select('id, nama, desa, kecamatan, wilayah_id, puskesmas')
+      .eq('id', payload.posyanduId)
+      .single();
+    if (posErr) throwApiError(posErr);
+
+    const ts = Date.now();
+    const newId = `blt-${ts}`;
+    const kodeLokal = `BLT-BPN-${String(ts).slice(-6)}`;
+    const tglLabel = formatTanggalIndo(payload.tanggalPengukuran);
+    const blnLabel = formatBulanPendek(payload.tanggalPengukuran);
+    const pengukuranBaru = {
+      haz: payload.haz,
+      waz: payload.waz,
+      whz: payload.whz,
+      beratKg: payload.beratKg,
+      tinggiCm: payload.tinggiCm,
+      tanggal: tglLabel,
+      hazStatus: deriveHazStatus(payload.haz),
+      wazStatus: deriveWazStatus(payload.waz),
+      whzStatus: deriveWhzStatus(payload.whz),
+      kaderPencatat: `${actor.nama} (${actor.role})`,
+    };
+    const riwayatAwal = [
+      {
+        haz: payload.haz,
+        waz: payload.waz,
+        whz: payload.whz,
+        bulan: blnLabel,
+        beratKg: payload.beratKg,
+        tinggiCm: payload.tinggiCm,
+        tanggal: tglLabel,
+        usiaBulan: payload.usiaBulan,
+      },
+    ];
+
+    const { data, error } = await client
+      .from('balita')
+      .insert({
+        id: newId,
+        kode_lokal: kodeLokal,
+        nama: payload.nama,
+        nik_masked: maskNik(payload.nik),
+        jenis_kelamin: payload.jenisKelamin,
+        usia_bulan: payload.usiaBulan,
+        tanggal_lahir: payload.tanggalLahir !== '-' ? formatTanggalIndo(payload.tanggalLahir) : '-',
+        nama_ibu: payload.namaIbu || '-',
+        posyandu_id: pos.id,
+        posyandu: pos.nama,
+        desa: pos.desa,
+        kecamatan: pos.kecamatan,
+        wilayah_id: pos.wilayah_id,
+        puskesmas: pos.puskesmas,
+        status_verifikasi: 'Terverifikasi',
+        who_lms_ref_version: 'WHO Child Growth Standards 2006 (Input Bidan)',
+        pengukuran_terakhir: pengukuranBaru,
+        riwayat_pengukuran: riwayatAwal,
+      })
+      .select()
+      .single();
+    if (error) throwApiError(error);
+
+    await client.from('audit_logs').insert({
+      id: `aud-${ts}`,
+      waktu: getCurrentWibTimestamp(),
+      aktor: actor.nama,
+      peran: actor.role,
+      entitas: 'antropometri',
+      aksi: `Menambahkan balita baru ${data.nama} (${kodeLokal}) beserta pengukuran awal di ${pos.nama}.`,
       status: 'Berhasil',
     });
     return { item: mapBalitaRow(data) };

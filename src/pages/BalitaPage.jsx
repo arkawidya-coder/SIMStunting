@@ -1,5 +1,6 @@
-import { CheckCircle2, CopyCheck, Lock, Search, ShieldAlert } from 'lucide-react';
-import { useState } from 'react';
+import { CheckCircle2, CopyCheck, Lock, Plus, Ruler, Search, ShieldAlert } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BalitaMeasurementModal } from '../components/BalitaMeasurementModal';
 import { FilterBar } from '../components/FilterBar';
 import {
   EmptyState,
@@ -11,6 +12,7 @@ import { ReviewStatusBadge, StatusBadge } from '../components/StatusBadge';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { useAuth } from '../hooks/useAuth';
 import { balitaService } from '../services/balitaService';
+import { dashboardService } from '../services/dashboardService';
 import { formatZScore } from '../utils/formatters';
 
 export function BalitaPage() {
@@ -26,6 +28,24 @@ export function BalitaPage() {
   const [selectedId, setSelectedId] = useState(null);
   const [actionBusy, setActionBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [measurementModal, setMeasurementModal] = useState({ open: false, mode: 'existing' });
+  const [posyanduOptions, setPosyanduOptions] = useState([]);
+
+  useEffect(() => {
+    if (!permissions.canVerifyBalita) return;
+    let active = true;
+    dashboardService
+      .getFilterOptions()
+      .then((res) => {
+        if (active && Array.isArray(res?.posyandu)) {
+          setPosyanduOptions(res.posyandu);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [permissions.canVerifyBalita]);
 
   const { data, setData, loading, error, isForbidden, reload } = useAsyncData(
     () => balitaService.getBalitaList({ ...filters, search }),
@@ -88,6 +108,44 @@ export function BalitaPage() {
     }
   };
 
+  const handleSaveMeasurement = async (payload) => {
+    setActionBusy(true);
+    setFeedback(null);
+    try {
+      if (payload.mode === 'new') {
+        const res = await balitaService.createBalitaWithMeasurement(payload);
+        setData((prev) => ({
+          ...prev,
+          items: [res.item, ...(prev.items || [])],
+        }));
+        setSelectedId(res.item.id);
+        setActiveTab('daftar');
+        setFeedback({
+          type: 'success',
+          text: `Balita baru ${res.item.nama} (${res.item.kodeLokal}) dan pengukuran awal berhasil disimpan.`,
+        });
+      } else {
+        const res = await balitaService.recordBalitaMeasurement(payload.balitaId, payload);
+        setData((prev) => ({
+          ...prev,
+          items: prev.items.map((item) => (item.id === payload.balitaId ? res.item : item)),
+        }));
+        setFeedback({
+          type: 'success',
+          text: `Pengukuran baru untuk ${res.item.nama} berhasil dicatat dan diverifikasi.`,
+        });
+      }
+      setMeasurementModal({ open: false, mode: 'existing' });
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err?.message || 'Gagal menyimpan data pengukuran balita.',
+      });
+    } finally {
+      setActionBusy(false);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <FilterBar
@@ -103,29 +161,41 @@ export function BalitaPage() {
           setSearch('');
         }}
         extraActions={
-          <div className="inline-flex rounded-lg border border-border bg-background p-0.5">
-            <button
-              type="button"
-              onClick={() => setActiveTab('daftar')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                activeTab === 'daftar'
-                  ? 'bg-surface text-primary shadow-sm'
-                  : 'text-text-secondary hover:text-text-primary'
-              }`}
-            >
-              Daftar & Detail Balita ({items.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('duplikasi')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-                activeTab === 'duplikasi'
-                  ? 'bg-surface text-primary shadow-sm'
-                  : 'text-text-secondary hover:text-text-primary'
-              }`}
-            >
-              Potensi Duplikasi NIK ({duplicates.length})
-            </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {permissions.canVerifyBalita && (
+              <button
+                type="button"
+                onClick={() => setMeasurementModal({ open: true, mode: 'new' })}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-hover transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Input Balita &amp; Pengukuran
+              </button>
+            )}
+            <div className="inline-flex rounded-lg border border-border bg-background p-0.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab('daftar')}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                  activeTab === 'daftar'
+                    ? 'bg-surface text-primary shadow-sm'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                Daftar &amp; Detail Balita ({items.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('duplikasi')}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                  activeTab === 'duplikasi'
+                    ? 'bg-surface text-primary shadow-sm'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                Potensi Duplikasi NIK ({duplicates.length})
+              </button>
+            </div>
           </div>
         }
       />
@@ -328,18 +398,30 @@ export function BalitaPage() {
                     </p>
                   </div>
 
-                  {permissions.canVerifyBalita &&
-                    selectedChild.statusVerifikasi !== 'Terverifikasi' && (
+                  {permissions.canVerifyBalita && (
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         disabled={actionBusy}
-                        onClick={() => handleVerify(selectedChild.id)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-success text-on-primary text-xs font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                        onClick={() => setMeasurementModal({ open: true, mode: 'existing' })}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-hover disabled:opacity-50 cursor-pointer"
                       >
-                        <CheckCircle2 className="w-4 h-4" />
-                        Verifikasi Pengukuran
+                        <Ruler className="w-4 h-4" />
+                        Catat Pengukuran
                       </button>
-                    )}
+                      {selectedChild.statusVerifikasi !== 'Terverifikasi' && (
+                        <button
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => handleVerify(selectedChild.id)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-success text-on-primary text-xs font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                        >
+                          <CheckCircle2 className="w-4 h-4" />
+                          Verifikasi Pengukuran
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* 3 Kartu WHO LMS Terpisah */}
@@ -429,8 +511,8 @@ export function BalitaPage() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-border tabular-nums">
-                        {selectedChild.riwayatPengukuran.map((row) => (
-                          <tr key={row.bulan} className="hover:bg-background/60">
+                        {selectedChild.riwayatPengukuran.map((row, idx) => (
+                          <tr key={`${row.bulan}-${idx}`} className="hover:bg-background/60">
                             <td className="py-2 px-3 font-medium text-text-primary">{row.bulan}</td>
                             <td className="py-2 px-3 text-right text-text-secondary">
                               {row.usiaBulan} bln
@@ -469,6 +551,16 @@ export function BalitaPage() {
           </div>
         </div>
       )}
+
+      <BalitaMeasurementModal
+        open={measurementModal.open}
+        mode={measurementModal.mode}
+        child={selectedChild}
+        posyanduOptions={posyanduOptions}
+        submitting={actionBusy}
+        onClose={() => setMeasurementModal({ open: false, mode: 'existing' })}
+        onSubmit={handleSaveMeasurement}
+      />
     </div>
   );
 }
